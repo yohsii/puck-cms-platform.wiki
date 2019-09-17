@@ -19,7 +19,7 @@ you will need to run `update-database -Context PuckContext` in the package manag
   "SmtpHost": "smtp.sendgrid.net",
   "SmtpPort": 587,
   "SmtpUserName": "apikey",
-  "SmtpPassword": "_password_",
+  "SmtpPassword": "<password>",
   "SmtpUseSsl": false,
   "SmtpFrom": "puck@localhost"
 ```
