@@ -66,13 +66,35 @@ now let's look at all the arguments sent to the Transform method: `BaseModel m,s
 
 if you look at the body of the Transform method, it's just saving the image to a directory and setting the `Path` to the saved file and setting other metadata.
 
-# Important - always set the IFormFile to null after processing
+## Important - always set the IFormFile to null after processing
 this is necessary and an error will likely be thrown if you don't set the file property to null once you're done processing. you can see the `PuckImageTransformer` doing this in the `finally{}` block.
 
-# Puck Azure Blob Image Transformer
+## Puck Azure Blob Image Transformer
 there is a second image transformer you can use with `PuckImage` and that's the `[PuckAzureBlobImageTransformer()]`. this transformer handles images by saving them to Azure blob storage and saving a path to the file. to use this transformer, you need to set the `AzureImageTransformer_AccountName` and `AzureImageTransformer_AccessKey` AppSettings in the appSettings.json with your Azure storage account credentials.
 
-# Re-using the same Image on multiple items of content
+## Re-using the same Image on multiple items of content
 rather than adding an image directly to your ViewModel, you can have a dedicated Image ViewModel. by default there's one in the `ViewModels` folder of the `PuckWeb` project, called `ImageVM`.
 this way, you can save an image as a dedicated piece of content in your site content tree, maybe in an "Images" folder and then link it to other content items using the `PuckImagePicker` content selector.
 you can then re-use the same image by linking it to multiple pieces of content.
+
+## Injecting dependencies into your transformers
+let's take a quick look at the source for the Azure Blob Image Transformer to see an example:
+```
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Class)]
+    public class PuckAzureBlobImageTransformer : Attribute, I_Property_Transformer<PuckImage, PuckImage>
+    {
+        string accountName; 
+        string accessKey;
+        string containerName;
+        public void Configure(IConfiguration config) {
+            this.accountName = config.GetValue<string>("AzureImageTransformer_AccountName");
+            this.accessKey = config.GetValue<string>("AzureImageTransformer_AccessKey");
+            this.containerName = config.GetValue<string>("AzureImageTransformer_ContainerName");
+        }
+        public async Task<PuckImage> Transform(BaseModel m,string propertyName,string ukey,PuckImage p)
+        {
+             //code omitted for brevity
+        }
+    }
+```
+as you can see, there's a `Configure` method and a `Transform` method. the Configure method gets called first and is passed any dependencies in the list of arguments. you can then store these dependencies in variables which you can access when the `Transform` method is called afterward. you don't need to have a `Configure` method. if it's present, it will be injected.
