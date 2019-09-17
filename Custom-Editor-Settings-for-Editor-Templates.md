@@ -9,7 +9,7 @@ in both cases, settings are regular classes. if you go with strategy 1 and you w
 if you want to add your settings via strategy 2 (via an attribute), your settings must inherit from `Attribute`.
 
 
-let's use the `PuckPicker` editor template again as a reference, in the source code for this editor template, settings are retrieved at the top of the file with this code (which is found here - `/areas/admin/views/shared/editortemplates/puckpicker.cshtml`):
+let's use the `PuckPicker` editor template again as a reference, in the source code for this editor template, settings are retrieved at the top of the file with this code (which is found here - `/areas/puck/views/shared/editortemplates/puckpicker.cshtml`):
 
 ```
 var settings = this.PuckEditorSettings<PuckPickerEditorSettings>()
