@@ -1,4 +1,4 @@
-puck relies on on a catch all route in the `/App_Start/RouteConfig.cs` file. you can intercept requests by adding a new route before the puck catch all route or optionally you can use attribute routing on your controller.
+puck relies on on a catch all route in the `Startup.cs` file. you can intercept requests by adding a new route before the puck catch all route or optionally you can use attribute routing on your controller.
 
 let's say you have `Register` form at the path /members/register, you will need to make a controller that inherits from `puck.core.Controllers.BaseController` with a Register action:
 
