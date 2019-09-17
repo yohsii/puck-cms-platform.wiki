@@ -12,7 +12,7 @@ public class ProtectedController : BaseController
 ```
 the name of the controller or the action aren't important and can change, you just need a controller that inherits from `puck.core.Controllers.BaseController` with an Action that has an `[Authorize]` attribute that returns `base.Puck()`.
 
-next you need to add a new route to `/app_start/RouteConfig.cs` (add it to the top of the list of routes):
+next you need to add a new route to `Startup.cs` (add it below the "puckarea" route):
 ```
 endpoints.MapControllerRoute(
   name: "news",
