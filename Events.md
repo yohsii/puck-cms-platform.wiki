@@ -10,7 +10,7 @@ PuckCache.PuckIndexer.RegisterAfterIndexHandler<BaseModel>("puck_publish_notific
 here we are subscribing to `AfterIndex` event for the `BaseModel` ViewModel but since the `Propagate` argument is set to true, it will trigger for any ViewModel which can be assigned to BaseModel (which is all ViewModels, since they all inherit from `BaseModel`). `IndexingEventArgs` will contain the ViewModel being indexed.
 
 in a similar way, you can also register event handlers for `puck.core.Services.ContentService`:
-`ContentService.RegisterAfterSaveHandler<T>()`, `ContentService.RegisterBeforeSaveHandler<T>()`, `ContentService.RegisterAfterDeleteHandler<T>`, `ContentService.RegisterBeforeDeleteHandler<T>`, `ContentService.RegisterBeforeMoveHandler`, `ContentService.RegisterAfterMoveHandler<T>`. 
+`ContentService.RegisterAfterSaveHandler<T>()`, `ContentService.RegisterBeforeSaveHandler<T>()`, `ContentService.RegisterAfterDeleteHandler<T>`, `ContentService.RegisterBeforeDeleteHandler<T>`, `ContentService.RegisterBeforeMoveHandler`, `ContentService.RegisterAfterMoveHandler<T>`. there is also the `ContentService.AfterCreate` event which can be used to set default values on newly created content.
 
 note that the "BeforeSave" and "BeforeIndex" events use `BeforeIndexingEventArgs` (which allows you to cancel the saving/indexing) and "AfterSave" and "AfterIndex" events use `IndexingEventArgs`.
 the move events use `BeforeMoveEventArgs` and `MoveEventArgs`.
