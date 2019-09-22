@@ -15,3 +15,5 @@ Welcome to the puck-core wiki!
 11. [Background tasks](https://github.com/yohsii/puck-core/wiki/Background-tasks)
 12. [Registering event handlers](https://github.com/yohsii/puck-core/wiki/Events)
 13. [Display Modes](https://github.com/yohsii/puck-core/wiki/Display-Modes)
+14. [Using the Content Service](https://github.com/yohsii/puck-core/wiki/using-the-ContentService)
+15. [Accessing content revisions from the database](https://github.com/yohsii/puck-core/wiki/Accessing-content-revisions-from-the-database)
