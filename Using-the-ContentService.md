@@ -14,7 +14,7 @@ you can use `Create<T>` to first make a new instance of your ViewModel. you coul
 ## Editing content
 if you want to edit existing content, you will first need to get the revision from the database using the Puck Repository. so inject an instance of `I_Puck_Repository` into your controller and get the revision by doing this:
 ```
-var homepageRevision = repo.CurrentRevision(homepageGUID, "en-gb");
+var homepageRevision = repo.CurrentRevision(homepageId, "en-gb");
 ```
 you now have an instance of `PuckRevision` but `ContentService` saves ViewModels not revisions so next you need to get an instance of your ViewModel:
 ```
@@ -26,6 +26,6 @@ homepageViewModel.Title = "Welcome to the Homepage";
 ```
 and then you can save it:
 ```
-contentService.SaveContent(homepageViewModel);
+await contentService.SaveContent(homepageViewModel);
 ```
 by default, saving will create a new revision but you can opt to overwrite the current revision if you like, by setting the `makeRevision` argument to false.
