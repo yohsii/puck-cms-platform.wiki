@@ -14,3 +14,4 @@ Welcome to the puck-core wiki!
 10. [Intercepting requests with your own controller and handling form posts](https://github.com/yohsii/puck-core/wiki/Intercepting-requests-with-your-own-controller-and-form-posts)
 11. [Background tasks](https://github.com/yohsii/puck-core/wiki/Background-tasks)
 12. [Registering event handlers](https://github.com/yohsii/puck-core/wiki/Events)
+13. [Display Modes](https://github.com/yohsii/puck-core/wiki/Display-Modes)
