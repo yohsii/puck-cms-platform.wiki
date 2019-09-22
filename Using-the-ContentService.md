@@ -12,7 +12,7 @@ you can use `Create<T>` to first make a new instance of your ViewModel. you coul
 `SaveContent<T>` is used to create, save and publish your ViewModels. if your ViewModel's `Published` property is set to true, it will publish.
 
 ## Editing content
-if you want to edit existing content, you will first need to get the revision from the database using the Puck repository. so inject an instance of `I_Puck_Repository` into your controller and get the revision by doing this:
+if you want to edit existing content, you will first need to get the revision from the database using the Puck Repository. so inject an instance of `I_Puck_Repository` into your controller and get the revision by doing this:
 ```
 var homepageRevision = repo.CurrentRevision(homepageGUID, "en-gb");
 ```
