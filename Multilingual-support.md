@@ -1,7 +1,7 @@
 Puck supports multi site and 1:1 approach to multilingual web sites.
 
 ## Multi site
-for this approach, you have multiple site roots in the back office mapped to different domains. for example, the root level content `HomeUK` might be your default so this can be mapped to `*`, an asterisk mapping sets it as a wildcard meaning it's the default for all domains. then you might have another root named `ContentJP` which you can map to the domain `jp.domain.com`. in the localisation settings for these roots, they will be set to have the variant name of `en-gb` and `jp-jp`, respectively and content queries in your views will respect these settings and retrieve the correct language content.
+for this approach, you have multiple site roots in the back office mapped to different domains. for example, the root level content `HomeUK` might be your default so this can be mapped to `*`, an asterisk mapping sets it as a wildcard meaning it's the default for all domains. then you might have another root named `ContentJP` which you can map to the domain `jp.domain.com`. in the localisation settings for these roots, they will be set to have the variant name of `en-gb` and `ja-jp`, respectively and content queries in your views will respect these settings and retrieve the correct language content.
 
 you can also set different localisation settings further down the site tree so although `HomeUK` might be set to the language variant `en-gb`, `HomeUK/News` could be set to a different language if you prefer.
 
