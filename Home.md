@@ -17,3 +17,4 @@ Welcome to the puck-core wiki!
 13. [Display Modes](https://github.com/yohsii/puck-core/wiki/Display-Modes)
 14. [Using the Content Service](https://github.com/yohsii/puck-core/wiki/using-the-ContentService)
 15. [Accessing content revisions from the database](https://github.com/yohsii/puck-core/wiki/Accessing-content-revisions-from-the-database)
+16. [Load Balancing](https://github.com/yohsii/puck-core/wiki/Load-Balancing)
