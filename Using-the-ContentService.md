@@ -37,10 +37,11 @@ var toIndex = new List<BaseModel>();
 foreach(var vmodel in ViewModels){
     //edit view viewmodel here, changing properties etc
     
-    //
+    //save the viewmodel and add the items that should be indexed to the list
     toIndex.AddRange(await contentService.SaveContent(vmodel,shouldIndex:false));
 }
-//now index all the viewmodels
+//now bulk index all the viewmodels
 indexer.Index(toIndex);
 ```
 the above code shows you how you should handle bulk changes. you will need to inject `I_Content_Service` and `I_Content_Indexer` in your controller to get instances of the content service and the indexer.
+this method is quicker because it only Commits on the Lucene index once and will only need to open a new Searcher once rather than for each item in the ViewModels list.
