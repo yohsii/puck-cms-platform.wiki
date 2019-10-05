@@ -42,4 +42,5 @@ from here you're free to modify the page and load your custom pages. the variabl
 
 if you need to display messages, you can call `msg(true,"content updated")` for example, to show a success message. you pass in `false` as the first argument for error messages and `undefined` for neutral notifications and messages
 
+## icons
 puck uses FontAwesome for icons so check [this](https://fontawesome.com/icons?d=gallery&m=free) page for the available icons you can use and their icon classes.
