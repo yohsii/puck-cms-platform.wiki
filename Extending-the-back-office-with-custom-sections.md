@@ -44,3 +44,6 @@ if you need to display messages, you can call `msg(true,"content updated")` for 
 
 ## icons
 puck uses FontAwesome for icons so check [this](https://fontawesome.com/icons?d=gallery&m=free) page for the available icons you can use and their icon classes.
+
+## note
+don't use global variables and global functions in the custom javascript that you put/reference in `includes.cshtml`. they may conflict with pucks global state.
