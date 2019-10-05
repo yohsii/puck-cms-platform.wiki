@@ -40,4 +40,6 @@ the second part of this setup is another global variable `puckCustomHashHandler`
 
 from here you're free to modify the page and load your custom pages. the variable `cright` is available as a jquery element to add your custom page html to. so `cright.html("<div>this is my custom page</div>");` would add some html to the right area of the backoffice, where the edit screen is rendered.
 
-if you need to display messages, you can call `msg(true,"content updated")` for example, to show a success message. you pass in `false` as the first argument for error messages and `undefined` for neutral notifications and messages.
+if you need to display messages, you can call `msg(true,"content updated")` for example, to show a success message. you pass in `false` as the first argument for error messages and `undefined` for neutral notifications and messages
+
+puck uses FontAwesome for icons so check [this](https://fontawesome.com/icons?d=gallery&m=free) page for the available icons you can use and their icon classes.
