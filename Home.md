@@ -19,3 +19,4 @@ Welcome to the puck-core wiki!
 15. [Accessing content revisions from the database](https://github.com/yohsii/puck-core/wiki/Accessing-content-revisions-from-the-database)
 16. [Load Balancing](https://github.com/yohsii/puck-core/wiki/Load-Balancing)
 17. [Multilinguage support](https://github.com/yohsii/puck-core/wiki/Multilingual-support)
+18. [Extending the back office](https://github.com/yohsii/puck-core/wiki/Extending-the-back-office-with-custom-sections)
