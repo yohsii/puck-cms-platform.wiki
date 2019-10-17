@@ -10,7 +10,7 @@ you will need to point the connection string named PuckContext to an empty sql s
 you will need to modify the `InitialUserEmail` and `InitialUserPassword` AppSettings. this will be used to setup the initial admin user for Puck.
 
 # creating the database
-you will need to create your database and set the correct connection string in your `appsettings.json`. once the database is created you can run the application and it will run migration on app start.
+you will need to create your database and set the correct connection string in your `appsettings.json`. once the database is created you can run the application and it will run an entity framework migration on app start.
 
 if you want to migrate manually, you will need to run `update-database -Context PuckContext` in the package manager console targeting the puck.core project to create the database. there is a seed task that will run on app startup using the `InitialUserEmail` and `InitialUserPassword` settings you configured to create the initial user and add all CMS roles to the user.
 
