@@ -1,7 +1,7 @@
 you can subscribe to various puck events.
 
 to hook into the content indexer (for Lucene indexing) before and after index events, you need to first get the indexer. the `puck.core.State.PuckCache` class has a singleton property accessor which you can use to get the indexer which is useful when injecting it into a controller is not possible (i.e. on app startup).
-```
+```cs
 PuckCache.PuckIndexer.RegisterAfterIndexHandler<BaseModel>("puck_publish_notification", (object o, puck.core.Events.IndexingEventArgs args) =>
 {
 
