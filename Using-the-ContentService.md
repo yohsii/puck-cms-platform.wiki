@@ -3,7 +3,7 @@ you can use the content service to create new content, save/publish or sort, mov
 ## Create content
 
 after injecting the `ContentService` into your controller, you can do the following to create new content:
-```
+```cs
 var viewModel = await contentService.Create<Page>(parentId, "en-gb",nodeName,published:true);
 await contentService.SaveContent(viewModel);
 ```
@@ -13,19 +13,19 @@ you can use `Create<T>` to first make a new instance of your ViewModel. you coul
 
 ## Editing content
 if you want to edit existing content, you will first need to get the revision from the database using the Puck Repository. so inject an instance of `I_Puck_Repository` into your controller and get the revision by doing this:
-```
+```cs
 var homepageRevision = repo.CurrentRevision(homepageId, "en-gb");
 ```
 you now have an instance of `PuckRevision` but `ContentService` saves ViewModels not revisions so next you need to get an instance of your ViewModel:
-```
+```cs
 var homepageViewModel = homepageRevision.ToBaseModel() as Homepage;
 ```
 now you have an instance of your ViewModel, you can edit it:
-```
+```cs
 homepageViewModel.Title = "Welcome to the Homepage";
 ```
 and then you can save it:
-```
+```cs
 await contentService.SaveContent(homepageViewModel);
 ```
 by default, saving will create a new revision but you can opt to overwrite the current revision if you like, by setting the `makeRevision` argument to false.
