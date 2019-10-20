@@ -1,7 +1,7 @@
 # Property Transformers
 images and files can be added to your ViewModels by using `IFormFile`. property transformers are attributes which can be used to modify how data is stored and indexed. it's best to explain with an example so let's look at how images are handled in Puck by default.
 let's look at a simple ViewModel with an image:
-```
+```cs
 public class Page:BaseModel
 {
     [UIHint("PuckImage")]
@@ -10,7 +10,7 @@ public class Page:BaseModel
 ```
 the `Page` ViewModel above has a property of type `PuckImage`, which is a model which comes with Puck. let's look at `PuckImage` to see its properties.
 
-```
+```cs
 [PuckImageTransformer()]
 public class PuckImage
 {
@@ -29,7 +29,7 @@ as you can see above, `PuckImage` is a pretty straightforward class with mostly 
 
 let's take a look at the source code for `PuckImageTransformer`:
 
-```
+```cs
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Class)]
     public class PuckImageTransformer : Attribute, I_Property_Transformer<PuckImage, PuckImage>
     {
@@ -79,7 +79,7 @@ you can then re-use the same image by linking it to multiple pieces of content.
 
 ## Injecting dependencies into your transformers
 let's take a quick look at the source for the Azure Blob Image Transformer to see an example:
-```
+```cs
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Class)]
     public class PuckAzureBlobImageTransformer : Attribute, I_Property_Transformer<PuckImage, PuckImage>
     {
