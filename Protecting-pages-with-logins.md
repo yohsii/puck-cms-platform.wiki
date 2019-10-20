@@ -1,7 +1,7 @@
 let's say you have a section of your website you want to protect behind a login, and the path for that section is `/news/`. 
 first create a controller that inherits from `puck.core.Controllers.BaseController` which will have an action named "Protected":
 
-```
+```cs
 public class ProtectedController : BaseController
     {
         [Authorize(Roles = "premium")]
@@ -13,7 +13,7 @@ public class ProtectedController : BaseController
 the name of the controller or the action aren't important and can change, you just need a controller that inherits from `puck.core.Controllers.BaseController` with an Action that has an `[Authorize]` attribute that returns `base.Puck()`.
 
 next you need to add a new route to `Startup.cs` (add it below the "puckarea" route):
-```
+```cs
 endpoints.MapControllerRoute(
   name: "news",
   pattern: "news/{**path}"
