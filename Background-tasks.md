@@ -1,7 +1,7 @@
 puck has a tasks api which is pretty simple to use.
 
 to define a task, you create a class that inherits from `puck.core.Base.BaseTask`:
-```
+```cs
 public class CustomTask:BaseTask
 {
     public string CustomProperty { get; set; }
@@ -12,7 +12,7 @@ public class CustomTask:BaseTask
 }
 ```
 you can define properties and a `Run` method to handle your background task. since it inherits from `BaseTask`, it will inherit the following properties: 
-```
+```cs
     public string Name { get; set; }
     public bool Recurring { get; set; }
     public int IntervalSeconds { get; set; }
