@@ -6,7 +6,7 @@ for example, you may create a Homepage ViewModel or a NewsPage ViewModel.
 you can decorate your ViewModels with validation attributes as you would normally do in .net MVC but you will also want to decorate your properties with `puck.core.Attributes.IndexSettings` attribute to control how your property will be indexed and stored by lucene.
 here is a basic example of a ViewModel:
 
-```
+```cs
 public class Page:BaseModel
     {
         [Required]
@@ -32,7 +32,7 @@ there are by default a number of ViewModels in the `puckweb/ViewModels` folder, 
 
 # Organizing properties into tabs
 you can use the `Display` attribute on your properties and specify a `GroupName` so that when you're on the edit screen, the property will be shown in that tab.
-```
+```cs
 public class Page:BaseModel
 {
 [Display(GroupName = "Images")]
@@ -40,3 +40,4 @@ public class Page:BaseModel
 public PuckImage Image { get; set; }
 }
 ```
+the code above sets the `Image` property to show in the `Images` tab.
