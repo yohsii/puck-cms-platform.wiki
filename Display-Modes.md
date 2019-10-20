@@ -1,7 +1,7 @@
 display modes functionality was dropped from asp.net core but Puck supports the functionality anyway. basically, display modes allow you to pick different templates depending on the current request. for example you can check the user agent of the current request and decide to display a different template based on that user agent.
 
 by default, there's a display mode registered for iPhones. here's the code, taken from `Startup.cs`:
-```
+```cs
 var displayModes = new Dictionary<string, Func<Microsoft.AspNetCore.Http.HttpContext,bool>> {
                 {"iPhone",(context)=>{return context.Request.Headers.ContainsKey("User-Agent") 
                     && context.Request.Headers["User-Agent"].ToString().ToLower().Contains("iphone"); } }
