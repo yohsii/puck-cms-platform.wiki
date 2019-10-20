@@ -29,3 +29,14 @@ it's probably a good idea to use inheritance with your ViewModels to best model 
 
 # The ViewModels that come with Puck
 there are by default a number of ViewModels in the `puckweb/ViewModels` folder, these can all be removed but i'd recommend leaving `ImageVM` as there's a very useful Image Picker editor template that works with this type.
+
+# Organizing properties into tabs
+you can use the `Display` attribute on your properties and specify a `GroupName` so that when you're on the edit screen, the property will be shown in that tab.
+```
+public class Page:BaseModel
+{
+[Display(GroupName = "Images")]
+[UIHint("PuckImage")]
+public PuckImage Image { get; set; }
+}
+```
