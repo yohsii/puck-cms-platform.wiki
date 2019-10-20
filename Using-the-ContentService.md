@@ -31,7 +31,7 @@ await contentService.SaveContent(homepageViewModel);
 by default, saving will create a new revision but you can opt to overwrite the current revision if you like, by setting the `makeRevision` argument to false.
 
 ## Bulk changes
-when making bulk changes, calling `SaveContent` can become inefficient because it Commits on the lucene index and also opens a new Lucene Searcher each time. one strategy to deal with this is to pass the `shouldIndex` boolean parameter as `false` to `SaveContent`. but this means you will need to `Index` the items yourself after all the Saves are done. since `SaveContent` returns a list of ViewModels that should be indexed, you can put these in a `List<BaseModel>` and then call `Index` on the indexer after all your saves are done.
+when making bulk changes, calling `SaveContent` can become inefficient because it Commits on the lucene index and also opens a new Lucene Searcher each time. one strategy to deal with this is to pass the `shouldIndex` boolean parameter as `false` to `SaveContent`. but this means you will need to `Index` the items yourself after all the Saves are done. since `SaveContent` returns a list of ViewModels that should be indexed, you can put these in a `List<BaseModel>` and then call `Index` on the content service after all your saves are done.
 ```cs
 var toIndex = new List<BaseModel>();
 foreach(var vmodel in ViewModels){
@@ -41,8 +41,8 @@ foreach(var vmodel in ViewModels){
     toIndex.AddRange(await contentService.SaveContent(vmodel,shouldIndex:false));
 }
 //now bulk index all the viewmodels
-indexer.Index(toIndex);
+contentService.Index(toIndex);
 ```
 the above code shows you how you should handle bulk changes. this method is quicker because it only Commits on the Lucene index once and will only need to open a new Searcher once rather than for each item in the ViewModels list.
 
-you will need to inject `I_Content_Service` and `I_Content_Indexer` in your controller to get instances of the content service and the indexer.
+you will need to inject `I_Content_Service` in your controller to get an instance of the content service.
