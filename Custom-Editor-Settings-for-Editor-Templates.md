@@ -11,7 +11,7 @@ if you want to add your settings via strategy 2 (via an attribute), your setting
 
 let's use the `PuckPicker` editor template again as a reference, in the source code for this editor template, settings are retrieved at the top of the file with this code (which is found here - `/areas/puck/views/shared/editortemplates/puckpicker.cshtml`):
 
-```
+```cs
 var settings = this.PuckEditorSettings<PuckPickerEditorSettings>()
         ??new PuckPickerEditorSettings(){
             AllowDuplicates=false,AllowUnpublished=true,MaxPick=2,SelectionType="both",StartPath=null
