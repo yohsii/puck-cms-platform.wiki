@@ -2,7 +2,7 @@ puck relies on on a catch all route in the `Startup.cs` file. you can intercept 
 
 let's say you have `Register` form at the path /members/register, you will need to make a controller that inherits from `puck.core.Controllers.BaseController` with a Register action:
 
-```
+```cs
 public class RegisterController : BaseController
 {
     [HttpPost]
@@ -22,6 +22,6 @@ as you can see, there is a `Register` action with a route attribute to handle th
 
 ## Get current ViewModel from your controller action
 if you've intercepted a page with your controller action you can grab the page's ViewModel by doing this:
-```
+```cs
 var currentNode = QueryHelper<Page>.Current();
 ```
