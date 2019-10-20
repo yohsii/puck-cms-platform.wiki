@@ -3,7 +3,7 @@ you can find the built in editor templates in the `PuckWeb/areas/admin/views/sha
 
 ## Puck Picker
 this template is used with a `List<puck.core.Models.PuckPicker>` model and is used to select content nodes. it's a content picker. you may add a `List<PuckPicker>` property to your `Homepage` ViewModel for example, to select `RelatedContent`:
-```
+```cs
 public class Homepage:BaseModel
     {
         [Display(Name="Related Content")]
@@ -19,7 +19,7 @@ how it works is that PuckPicker has two properties, `Id` (which is a guid) and `
 
 ## List Editor
 the `ListEditor` is very useful for editing `List<T>` properties. here's an example of using list editor in a ViewModel:
-```
+```cs
 public class Page:BaseModel
     {
         [Display(ShortName ="input",GroupName ="Content")]
@@ -39,7 +39,7 @@ the `GroupName` option specifies which tab this field will be displayed in, on t
 
 ## Puck Image Picker
 this editor template works much like `Puck Picker` but is used to select instances of the `ImageVM` ViewModel, whereas `Puck Picker` is used to pick any type of content. unlike `Puck Picker`, it gives you an image preview while you're selecting. the model for this template is the same as `Puck Picker`. here's an example of a ViewModel using `Puck Image Picker`:
-```
+```cs
 public class Homepage:BaseModel
     {
         [Display(Name="Image Gallery")]
