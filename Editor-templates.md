@@ -1,5 +1,6 @@
 # built in editor templates
 you can find the built in editor templates in the `PuckWeb/areas/admin/views/shared/editortemplates` folder. there are templates for the common types such as boolean, string, datetime but also an object template. there are also templates for custom types which come with Puck and we'll go into them here.
+note: while in these examples you'll see the `UIHint` typed out manually, it's more convenient to use the `EditorTemplates` class which has string constants you can use rather than typing out the editor template name.
 
 ## Puck Picker
 this template is used with a `List<puck.core.Models.PuckPicker>` model and is used to select content nodes. it's a content picker. you may add a `List<PuckPicker>` property to your `Homepage` ViewModel for example, to select `RelatedContent`:
@@ -8,6 +9,7 @@ public class Homepage:BaseModel
     {
         [Display(Name="Related Content")]
         [UIHint("PuckPicker")]
+        [PuckPickerEditorSettings(MaxPick =5)]
         public List<PuckPicker> RelatedContent { get; set; }
     }
 ```
@@ -15,7 +17,7 @@ the `PuckPicker` class has some extension methods for querying data in the `puck
 
 how it works is that PuckPicker has two properties, `Id` (which is a guid) and `Variant` (which is the language of the content) and this information is used to query content.
 
-`PuckPicker` has configurable settings which can be added by going to "Settings -> Editor Parameters" and adding an `Puck Picker Editor Settings` entry.
+`PuckPicker` has configurable settings which can be added by using the `PuckPickerEditorSettings` attribute as in the example above or by going to "Settings -> Editor Parameters" and adding an `Puck Picker Editor Settings` entry.
 
 ## List Editor
 the `ListEditor` is very useful for editing `List<T>` properties. here's an example of using list editor in a ViewModel:
@@ -43,11 +45,14 @@ this editor template works much like `Puck Picker` but is used to select instanc
 public class Homepage:BaseModel
     {
         [Display(Name="Image Gallery")]
-        [UIHint("PuckImagePicker")]
+        [UIHint(EditorTemplates.PuckImagePicker)]
+        [PuckImagePickerEditorSettings(MaxPick = 2)]
         public List<PuckPicker> ImageGallery { get; set; }
     }
 ```
-`PuckImagePicker` has configurable settings which can be added by going to "Settings -> Editor Parameters" and adding an `Puck Image Picker Editor Settings` entry.
+`PuckImagePicker` has configurable settings which can be added by attribute (as in the example above) or by going to "Settings -> Editor Parameters" and adding an `Puck Image Picker Editor Settings` entry.
+
+also note the use of the `EditorTemplates` class which contains constants for the editor template names.
 
 
 ## Google Longitude Latitude editor
