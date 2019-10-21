@@ -16,13 +16,18 @@ public class Page:BaseModel
 
         [UIHint("PuckImage")]
         public PuckImage Image { get; set; }
-
+        
+        [Display(Name = "Main Content")]
+        [UIHint(EditorTemplates.RichTextEditor)]
+        public string MainContent { get; set; }
     }
 ```
 in the example above, the `Page` ViewModel inherits from BaseModel  and has a couple of Properties. the `MetaKeywords` property has an IndexSettings attribute that specifies which analyzer should be used to index and search this property.
 `IndexSettings` attribute also includes options to store a field, ignore a field, keep value casing and more. while it is recommended you use this attribute, it is not required and if you don't specify IndexSettings, defaults will be used. by default, the `StandardAnalyzer` is used to index and search a property which doesn't have an analyzer specified.
 
-also of note is the use of the `UIHint` attribute. this specifies which Editor Template will be used in the backoffice when editing content. There are some editor templates which come as part of Puck including a generic `ListEditor` which allows you to edit (add, remove and sort) generic lists. it supports List<T> where T doesn't have to be a primitive type but can also be a complex type and is a very useful editor template as it means you don't need to create your own template to edit a list which is a common procedure with .net MVC.
+also of note is the use of the `UIHint` attribute. this specifies which Editor Template will be used in the backoffice when editing content. The `EditorTemplates` class has string constants for the names of various editor templates and is a useful convenience that means you don't have the type out the editor template name manually.
+
+There are some [editor templates](https://github.com/yohsii/puck-core/wiki/Editor-templates) which come as part of Puck including a generic `ListEditor` which allows you to edit (add, remove and sort) generic lists. it supports List<T> where T doesn't have to be a primitive type but can also be a complex type and is a very useful editor template as it means you don't need to create your own template to edit a list which is a common procedure with .net MVC.
 
 # Model Inheritance
 it's probably a good idea to use inheritance with your ViewModels to best model your data. For example, you could have a `Page` which inherits from `BaseModel` and contains basic metadata all web pages have such as Title, Keywords and Description and then you could have a more specialized `NewsPage` or `BlogPage` ViewModel with more specific properties such as Tags and MainContent.
