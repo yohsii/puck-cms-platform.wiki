@@ -1,5 +1,6 @@
 # built in editor templates
 you can find the built in editor templates in the `PuckWeb/areas/admin/views/shared/editortemplates` folder. there are templates for the common types such as boolean, string, datetime but also an object template. there are also templates for custom types which come with Puck and we'll go into them here.
+
 note: while in these examples you'll see the `UIHint` typed out manually, it's more convenient to use the `EditorTemplates` class which has string constants you can use rather than typing out the editor template name.
 
 ## Puck Picker
