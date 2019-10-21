@@ -14,7 +14,6 @@ public class Page:BaseModel
         [IndexSettings(FieldIndexSetting = Field.Index.ANALYZED, Analyzer = typeof(StandardAnalyzer))]
         public string MetaKeywords { get; set; }
 
-        [UIHint("PuckImage")]
         public PuckImage Image { get; set; }
         
         [Display(Name = "Main Content")]
