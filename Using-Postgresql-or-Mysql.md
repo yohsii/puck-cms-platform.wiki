@@ -20,7 +20,7 @@ services.AddEntityFrameworkMySql().AddDbContext<PuckContext>(options =>
        , optionsLifetime: ServiceLifetime.Transient);
 ```
 
-the final thing to do is delete the migrations in the `core` projects `Migrations` folder including the `PuckContextModelSnapshot.cs`. these migrations were created for SQL Server so they won't work with different providers.
+the final thing to do is delete the migrations in the `core` projects `Migrations` folder including the `PuckContextModelSnapshot.cs`. these migrations were created for SQL Server so they won't work with different providers. This is only a temporary solution and moving forward the project will aim to maintain migrations for all providers.
 
 you will then need to add an initial migration by typing the following in the package manager console:
 ```
