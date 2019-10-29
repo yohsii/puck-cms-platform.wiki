@@ -3,7 +3,7 @@ puck supports both Postgresql and Mysql as well as SQL Server and Sqlite.
 there are some changes you need to make though.
 
 for Postgres, comment out the SQL Server block in `ConfigureServices` (in `Startup.cs`). then uncomment the Postgres block:
-```
+```cs
 /* POSTGRES */
 services.AddEntityFrameworkNpgsql().AddDbContext<PuckContext>(options =>
    options.UseNpgsql(
@@ -12,7 +12,7 @@ services.AddEntityFrameworkNpgsql().AddDbContext<PuckContext>(options =>
 ```
 
 for mysql, uncomment the Mysql block:
-```
+```cs
 /* MYSQL */
 services.AddEntityFrameworkMySql().AddDbContext<PuckContext>(options =>
    options.UseMySql(
@@ -20,7 +20,8 @@ services.AddEntityFrameworkMySql().AddDbContext<PuckContext>(options =>
        , optionsLifetime: ServiceLifetime.Transient);
 ```
 
-the final thing to do is delete the migrations in the `core` projects `Migrations` folder including the `PuckContextModelSnapshot.cs`.
+the final thing to do is delete the migrations in the `core` projects `Migrations` folder including the `PuckContextModelSnapshot.cs`. these migrations were created for SQL Server so they won't work with different providers.
+
 you will then need to add an initial migration by typing the following in the package manager console:
 ```
 add-migration initial -Context PuckContext
