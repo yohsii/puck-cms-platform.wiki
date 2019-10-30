@@ -3,7 +3,7 @@ There are a few settings you will need to configure in the PuckWeb project appSe
 
 1. **connection string**
 
-you will need to point the connection string named PuckContext to an empty sql server database
+you will need to point the provider specific connection string property to your database. SQL Server, PostgreSQL, MySQL and SQLite are supported.
 
 2. **setting initial user email and password**
 
