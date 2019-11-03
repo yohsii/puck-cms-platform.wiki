@@ -32,7 +32,7 @@ qh.Range(x => x.Updated, new DateTime(2019, 7, 12, 11, 28, 20), DateTime.Now, tr
 ```
 the two boolean arguments for `Range()` are inclusive start and inclusive end, respectively.
 
-you can also search Lists.
+# Searching Lists
 ```cs
 public class Page:BaseModel
 {
@@ -48,6 +48,15 @@ given the model above has a `Names` property which is a `List<string>`, you can 
     .GetAll()
 ```
 the above query will search the list of names for "Joe".
+
+you can also search in lists of complex types. Let's say the `Page` ViewModel now has a `List<Person>` property, "People", and that `Person` class has a property `Age`.
+to search for people with an age of 21 you would do the following: 
+```cs
+    var qh = new QueryHelper<Page>();
+    qh.Must().Field(x=>x.People[0].Age,21)
+    .GetAll()
+```
+to clarify, the square brackets in `x.People[0].Age` is used just to access the `Age` property, it doesn't mean only search in index 0 of the list. it will search the whole list.
 
 # Execute a query
 you can execute your query by using the `Get()` or `GetAll()` methods on the `QueryHelper` instance.
