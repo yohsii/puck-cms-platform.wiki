@@ -47,7 +47,7 @@ given the model above has a `Names` property which is a `List<string>`, you can 
     qh.Must().Field(x=>x.Names,"Joe")
     .GetAll()
 ```
-the above query will search the list of names for "Joe".
+the above query will search for `Page` ViewModels with name "Joe" present in its `Names` list.
 
 you can also search in lists of complex types. Let's say the `Page` ViewModel now has a `List<Person>` property, "People", and that `Person` class has a property `Age`.
 to search for people with an age of 21 you would do the following: 
