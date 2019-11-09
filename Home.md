@@ -23,3 +23,4 @@ Welcome to the puck-core wiki!
 19. [Renaming ViewModel classes](https://github.com/yohsii/puck-core/wiki/Renaming-ViewModel-classes)
 20. [Using Luke to view and debug your Lucene index](https://github.com/yohsii/puck-core/wiki/Using-Luke-to-view-your-Lucene-index)
 21. [Using Postgresql or Mysql](https://github.com/yohsii/puck-core/wiki/Using-Postgresql-or-Mysql)
+22. [Syncing content between different databases](https://github.com/yohsii/puck-core/wiki/Syncing-content-between-different-databases)
