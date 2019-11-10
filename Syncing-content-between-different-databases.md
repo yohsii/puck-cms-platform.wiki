@@ -7,3 +7,5 @@ a current limitation of this feature is that it will only work if the parent nod
 with this limitation in mind, the most obvious use case for this feature would be that you have a `Staging` database that is a copy of the `Production` database. you work on new features in the staging database and add new content. then, you can sync the new content from `Staging` to `Production` and because the `Staging` database was a copy of the `Production` database, the parent node will exist in both databases.
 
 using this pattern, it's a good idea to copy the `Production` database over to the `Staging` database every time you begin work on new features.
+
+note that after starting a sync, you can go back to the `Sync` dialog and cancel any running syncs.
