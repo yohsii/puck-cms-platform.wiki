@@ -33,7 +33,7 @@ let's take a look at the source code for `PuckImageTransformer`:
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Class)]
     public class PuckImageTransformer : Attribute, I_Property_Transformer<PuckImage, PuckImage>
     {
-        public async Task<PuckImage> Transform(BaseModel m,string propertyName,string ukey,PuckImage p)
+        public async Task<PuckImage> Transform(BaseModel m,string propertyName,string ukey,PuckImage p,Dictionary<string,object> dict)
         {
             try
             {
@@ -62,7 +62,7 @@ let's take a look at the source code for `PuckImageTransformer`:
     }
 ```
 it's mostly straightforward. there's a Transform method where all the action happens but first let's look at the interface `PuckImageTransformer` implements - `I_Property_Transformer<T,T>`. the first Type parameter is for the final argument of the Transform method and the second Type parameter is for the return type of the Transform method. in this instance, both Type parameters are of `PuckImage`, meaning that the Transform method accepts a `PuckImage` argument and returns a `PuckImage` too.
-now let's look at all the arguments sent to the Transform method: `BaseModel m,string propertyName,string ukey,PuckImage p`. the first argument is the current ViewModel being saved cast as a `BaseModel`, the string `propertyName` is the name of the property being transformed and the `ukey` is the unique key which is just the property name including array index if the property is inside an array - for example for a property inside an array the `propertyName` might be **Names** where the `ukey` might be **Names[0]**. the final argument is the property being transformed which in this case, is a `PuckImage`.
+now let's look at all the arguments sent to the Transform method: `BaseModel m,string propertyName,string ukey,PuckImage p`. the first argument is the current ViewModel being saved cast as a `BaseModel`, the string `propertyName` is the name of the property being transformed and the `ukey` is the unique key which is just the property name including array index if the property is inside an array - for example for a property inside an array the `propertyName` might be **Names** where the `ukey` might be **Names[0]**. Next is the property being transformed which in this case, is a `PuckImage` and the final argument is a dictionary which helps you store information that can be referenced between transformers.
 
 if you look at the body of the Transform method, it's just saving the image to a directory and setting the `Path` to the saved file and setting other metadata.
 
@@ -91,7 +91,7 @@ let's take a quick look at the source for the Azure Blob Image Transformer to se
             this.accessKey = config.GetValue<string>("AzureImageTransformer_AccessKey");
             this.containerName = config.GetValue<string>("AzureImageTransformer_ContainerName");
         }
-        public async Task<PuckImage> Transform(BaseModel m,string propertyName,string ukey,PuckImage p)
+        public async Task<PuckImage> Transform(BaseModel m,string propertyName,string ukey,PuckImage p,Dictionary<string,object> dict)
         {
              //code omitted for brevity
         }
