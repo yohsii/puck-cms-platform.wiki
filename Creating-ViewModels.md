@@ -1,4 +1,3 @@
-# Creating ViewModels
 in Puck, your pages are based on ViewModels which inherit from `puck.core.Base.BaseModel`. you will want to create ViewModels for the different types of pages on your website.
 for example, you may create a Homepage ViewModel or a NewsPage ViewModel.
 
