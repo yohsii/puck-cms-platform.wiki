@@ -127,6 +127,6 @@ var currentNode = QueryHelper<Page>.Current();
 ```
 
 # Highlighting text
-you can use the string extension method `Highlight` in the `puck.core.Extensions` namespace (in the `ExtensionsMisc` class) to highlight a search term within a body of text. it will wrap the term within a `<span>` tag with the css class "search_highlight", which you can then style using css.
+you can use the string extension method `Highlight` in the `puck.core.Extensions` namespace (in the `ExtensionsMisc` class) to highlight search terms within a body of text. it will wrap the terms within a `<span>` tag with the css class "search_highlight", which you can then style using css.
 
 here's an example usage: `@Html.Raw(Model.MainContent.Highlight("news"))`. this will output the `MainContent` field with all occurrences of "news" encapsulated in a span tag with the css class "search_highlight";
