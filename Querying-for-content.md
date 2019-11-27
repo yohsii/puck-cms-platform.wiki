@@ -125,3 +125,6 @@ if you've [intercepted](https://github.com/yohsii/puck/wiki/Intercepting-request
 ```cs
 var currentNode = QueryHelper<Page>.Current();
 ```
+
+# Highlighting text
+you can use the string extension method `Highlight` in the `puck.core.Extensions` namespace to highlight a search term within a body of text. it will wrap the term within a `<span>` tag with the css class "search_highlight", which you can then style using css.
