@@ -46,3 +46,5 @@ public PuckImage Image { get; set; }
 the code above sets the `Image` property to show in the `Images` tab.
 
 you can also organize your properties into tabs on the "settings->field groups" page. if you set the tabs in code and in the backoffice, the code will take precedence.
+
+[Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
