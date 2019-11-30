@@ -7,3 +7,5 @@ you will then be able to use the Crops tab when editing a `PuckImage` on the con
 
 # Retrieving crops
 `PuckImage` has a method `GetCropUrl(string cropAlias)` which returns the image url of your crop so this is what you would use in your templates to get your image crops.
+
+[Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
