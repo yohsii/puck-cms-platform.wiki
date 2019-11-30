@@ -15,3 +15,5 @@ you can add more display modes to the dictionary or remove this default one if y
 so if a request came in from an iPhone, and the template for the current page is `~/views/home/homepage.cshtml`, Puck will first check to see if `~/views/home/homepage.iPhone.cshtml` exists and will use that as the template if it does. if the dictionary key was "iPad", then Puck would check if `~/views/home/homepage.iPad.cshtml` exists, if the the `func` returned true for the current `HttpContext`.
 
 this requires a check to see if the alternative template file exists but the result is cached so you shouldn't worry about performance.
+
+[Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
