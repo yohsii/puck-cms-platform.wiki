@@ -66,5 +66,3 @@ the `rte` editor template is used for rich text content. the model for this edit
 the tags editor works on a model of `List<string>` and allows you to enter tags with auto complete/suggestions based on previously entered tags.
 
 you can also use `PuckTagsEditorSettings` to specify the category of your tags. then you will only get suggestions from other tags in the same category. as with all editors, their settings can either be set as attributes on the ViewModel property, or in the Backoffice on the "Settings->Editor Parameters" page.
-
-[Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
