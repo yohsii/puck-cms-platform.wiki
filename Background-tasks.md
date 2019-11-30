@@ -29,5 +29,3 @@ don't have tasks fired too frequently or have them run too long, it will be to t
 
 the `Dispatcher` will not allow a task instance to run again before it has completed so even if the interval is small and the task is long, you won't have the tasks pile up.
 the timer interval of the `Dispatcher` is 2 seconds so that's the minimum interval you can have for your tasks.
-
-[Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
