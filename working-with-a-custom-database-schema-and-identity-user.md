@@ -12,3 +12,5 @@ you can then inject the database specific context (`DbContextSQLServer` or `DbCo
 
 ## table and property name collisions
 since by default your site and the `Puck` backoffice will be sharing a database, it's important that you avoid naming collisions in your custom tables and in the properties you add to your custom `User`. all `Puck` tables are prefixed with "Puck" and all `PuckUser` properties are also prefixed with "Puck" so as long as you avoid naming your tables and `User` properties with anything beginning with "Puck" collisions should not occur.
+
+also, in terms of `Roles`, all Puck roles start with an underscore - so it's best to avoid that pattern.
