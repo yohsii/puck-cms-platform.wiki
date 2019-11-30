@@ -46,3 +46,5 @@ contentService.Index(toIndex);
 the above code shows you how you should handle bulk changes. this method is quicker because it only Commits on the Lucene index once and will only need to open a new Searcher once rather than for each item in the ViewModels list.
 
 you will need to inject `I_Content_Service` in your controller to get an instance of the content service.
+
+[Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
