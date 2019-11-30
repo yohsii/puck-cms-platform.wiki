@@ -8,4 +8,7 @@ you will also need to specify which context to use when issuing an `update-datab
 
 also, make sure the default project is set to `puckweb` in the package manager console when issuing these commands.
 
-you can then inject the database specific context (DbContextSQLServer or DbContextMySQL or DbContextPostgreSQL or DbContextSQLite) into your controllers.
+you can then inject the database specific context (`DbContextSQLServer` or `DbContextMySQL` or `DbContextPostgreSQL` or `DbContextSQLite`) into your controllers.
+
+## table and property collision
+since by default your site and the `Puck` backoffice will be sharing a database, it's important that you avoid naming collisions in your custom tables and in the properties you add to your custom `User`. all `Puck` tables are prefixed with "Puck" and all `PuckUser` properties are also prefixed with "Puck" so as long as you avoid naming your tables and `User` properties with anything beginning with "Puck" collisions should not occur.
