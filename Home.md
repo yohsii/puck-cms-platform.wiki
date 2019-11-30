@@ -26,4 +26,4 @@ Welcome to the puck-core wiki!
 22. [working with a custom database schema and identity user](https://github.com/yohsii/puck-core/wiki/working-with-a-custom-database-schema-and-identity-user)
 
 
-[Puck CMS](https://puckcms.com)
+[Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
