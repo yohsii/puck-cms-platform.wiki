@@ -16,3 +16,5 @@ note that the "BeforeSave" and "BeforeIndex" events use `BeforeIndexingEventArgs
 the move events use `BeforeMoveEventArgs` and `MoveEventArgs`.
 
 there is also the `puck.core.Helpers.ApiHelper.AfterEditorSettingsSave` event to hook into editor parameter save event and the `puck.core.Helpers.SyncHelper.AfterSync` event to subscribe to sync event for load balanced environments when servers are synchronizing content.
+
+[Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
