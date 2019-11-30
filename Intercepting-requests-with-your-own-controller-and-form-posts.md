@@ -25,5 +25,3 @@ if you've intercepted a page with your controller action you can grab the page's
 ```cs
 var currentNode = QueryHelper<Page>.Current();
 ```
-
-[Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
