@@ -23,3 +23,5 @@ if you opt not to use Azure Directory, each front end server will maintain its o
 
 ## Note
 while it isn't recommended to make changes on front end servers and you should use only the Edit Server to make changes - changes made from any server are actually still synced to all other servers.
+
+[Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
