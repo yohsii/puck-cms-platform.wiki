@@ -100,5 +100,3 @@ let's take a quick look at the source for the Azure Blob Image Transformer to se
 as you can see, there's a `Configure` method and a `Transform` method. the Configure method gets called first and is passed any dependencies in the list of arguments. you can then store these dependencies in variables which you can access when the `Transform` method is called afterward. you don't need to have a `Configure` method. if it's present, it will be injected.
 
 you'll obviously need to register your dependencies in the `ConfigureServices` method of your `Startup` class.
-
-[Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
