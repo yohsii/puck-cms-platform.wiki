@@ -47,5 +47,3 @@ puck uses FontAwesome for icons so check [this](https://fontawesome.com/icons?d=
 
 ## note
 don't use global variables and global functions in the custom javascript that you put/reference in `includes.cshtml`. they may conflict with pucks global state.
-
-[Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
