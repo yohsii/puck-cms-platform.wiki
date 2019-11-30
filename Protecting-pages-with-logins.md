@@ -21,3 +21,5 @@ endpoints.MapControllerRoute(
 );
 ```
 the route will match anything in your news section and route it to your new controller where authorization takes place and if successful, `base.Puck()` will be executed to retrieve the current page. if unsuccessful, they'll obviously be redirected to the login page.
+
+[Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
