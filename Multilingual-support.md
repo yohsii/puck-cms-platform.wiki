@@ -18,3 +18,5 @@ by default, the `HomeController` inherits from Pucks `BaseController` and calls 
 in this approach, you could check what the subdomain is of the current request, for example `uk.domain.com` and use that to pass the language to Puck. so you'd pass it like so - `base.Puck("en-gb")`.
 
 in your views when using `QueryHelper` to [query](https://github.com/yohsii/puck-core/wiki/Querying-for-content) for content, you would then use the `CurrentLanguage()` method of `QueryHelper` to make sure that the content returned is of the current language.
+
+[Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
