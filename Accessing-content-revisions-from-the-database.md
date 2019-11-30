@@ -5,3 +5,5 @@ note that the repository returns the entity `PuckRevision`. you can obtain your 
 ```cs
 var homepage = homepageRevision.ToBaseModel() as Homepage;
 ```
+
+[Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
