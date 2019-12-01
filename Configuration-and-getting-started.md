@@ -49,5 +49,3 @@ once you have the website setup in IIS, you can go to the admin section. the adm
 
 # Set your languages
 the first thing you'll want to do is set your languages by visiting the settings section of the backoffice. you'll need to do this before creating any content.
-
-[Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
