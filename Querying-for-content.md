@@ -121,7 +121,7 @@ in the above query, you use `New()` to get a new inner query and then have a que
 if you've got `List<PuckPicker>` properties in your ViewModels and have selected content/images which you want to retrieve, you can use the `GetAll<T>()` and `Get<T>()` methods to retrieve selected content. these are extensions methods so you will need to have a using statement for the namespace `puck.core.Helpers`.
 
 # Getting the current page from a controller
-if you've [intercepted](https://github.com/yohsii/puck/wiki/Intercepting-requests-with-your-own-controller-and-form-posts) the current page and want to retrive its ViewModel from your controller action, you can do this:
+if you've [intercepted](https://github.com/yohsii/puck-core/wiki/Intercepting-requests-with-your-own-controller-and-form-posts) the current page and want to retrive its ViewModel from your controller action, you can do this:
 ```cs
 var currentNode = QueryHelper<Page>.Current();
 ```
