@@ -62,7 +62,12 @@ the `PuckGoogleLongLat` editor is used for picking Longitude and Latitude values
 ## Rich text editor
 the `rte` editor template is used for rich text content. the model for this editor template is `string` and it uses the "tiny mce" plugin.
 
+use the settings attribute `puck.core.Models.EditorSettings.Attributes.TinyMCEEditorSettings`, to specify a width and/or a height, or defaults will be used.
+
 ## Tags editor
 the tags editor works on a model of `List<string>` and allows you to enter tags with auto complete/suggestions based on previously entered tags.
 
 you can also use `PuckTagsEditorSettings` to specify the category of your tags. then you will only get suggestions from other tags in the same category. as with all editors, their settings can either be set as attributes on the ViewModel property, or in the Backoffice on the "Settings->Editor Parameters" page.
+
+## TextArea editor
+standard text area, use the settings attribute `puck.core.Models.EditorSettings.Attributes.TextAreaEditorSettings`, to specify a width and/or a height, or defaults will be used.
