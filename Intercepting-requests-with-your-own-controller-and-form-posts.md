@@ -10,7 +10,7 @@ public class RegisterController : BaseController
     public ActionResult Register(RegisterModel model) {
         if (ModelState.IsValid) {
             //handle post
-            Response.Redirect("/users/register/success");
+            Response.Redirect("/members/register/success");
         }
         //if invalid, return current puck page
         ViewBag.RegisterModel = model;
