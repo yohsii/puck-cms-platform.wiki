@@ -10,7 +10,7 @@ public class Page:BaseModel
     {
         [Required]
         [Display(Name = "Keywords")]
-        [IndexSettings(FieldIndexSetting = Field.Index.ANALYZED, Analyzer = typeof(StandardAnalyzer))]
+        [IndexSettings(Analyzer = typeof(StandardAnalyzer))]
         public string MetaKeywords { get; set; }
 
         public PuckImage Image { get; set; }
