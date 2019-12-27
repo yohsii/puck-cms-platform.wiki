@@ -75,10 +75,12 @@ you can see in the ViewModel above, the location property is of type `GeoPositio
 to search this field, you would do the following:
 ```cs
     var geoQuery = new QueryHelper<Page>();
-    geoQuery.WithinMiles(x => x.Location.LatLong, 51.5073509, -0.1277582, 10);
+    geoQuery
+       .WithinMiles(x => x.Location.LatLong, 51.5073509, -0.1277582, 10)
+       .SortByDistanceFromPoint(x=> x.Location.LatLong,51.5073509,-0.127782);
     var georesults = geoQuery.GetAll();
 ```
-the query above searches for `Page` ViewModels which are within 10 miles of Latitude 51.5073509, and Longitude -0.1277582. there is also a `WithinKilometers` method if you prefer.
+the query above searches for `Page` ViewModels which are within 10 miles of Latitude 51.5073509, and Longitude -0.1277582. there is also a `WithinKilometers` method if you prefer. it also specifies a sort to make sure results are returned in order of closest distance from a particular longitude and latitude and there is an optional parameter to reverse the sort.
 
 if you don't want to use the GeoPosition class, you can specify your own Property as being a spatial field:
 ```cs
