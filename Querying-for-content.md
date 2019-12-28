@@ -107,6 +107,18 @@ for example:
 ```
 the query above will get the descendants of the current `Model` which are of type `Section`
 
+# Sorting
+you can sort on one or more fields by doing the following:
+```
+var searchQuery = new QueryHelper<Page>()
+    .Must()
+    .Field(x => x.Title, "london")
+    .Sort(x=> x.Title)
+    .Sort(x=> x.SortOrder);
+    var results = searchQuery.GetAllNoCast();
+```
+in the above query you're searching the title field for the term "london" and then sorting by title then sort order.
+
 # Inner queries and Groups
 you can pass in an inner query to the `Group()`, `And()`, `Or()` and `Not()` methods for more advanced queries. here's an example:
 
