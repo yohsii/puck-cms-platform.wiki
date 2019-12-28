@@ -109,7 +109,7 @@ the query above will get the descendants of the current `Model` which are of typ
 
 # Sorting
 you can sort on one or more fields by doing the following:
-```
+```cs
 var searchQuery = new QueryHelper<Page>()
     .Must()
     .Field(x => x.Title, "london")
