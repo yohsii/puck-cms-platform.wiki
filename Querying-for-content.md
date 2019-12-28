@@ -59,7 +59,7 @@ to search for people with an age of 21 you would do the following:
 to clarify, the square brackets in `x.People[0].Age` is used just to access the `Age` property, it doesn't mean only search in index 0 of the list. it will search the whole list.
 
 # Execute a query
-you can execute your query by using the `Get()` or `GetAll()` methods on the `QueryHelper` instance.
+you can execute your query by using the `Get()` or `GetAll()` methods on the `QueryHelper` instance. However, i would recommend using `GetAllNoCast()` and `GetNoCast()` so you always get the original type returned. this is useful since by default, `QueryHelper<T>` is returning any ViewModels which can be cast to type `T`, unless you use the `ExplicitType()` method to specify that you want only type `T` returned. so if you have the ViewModel inheritance chain `NewsPage:Page:BaseModel`, searching using `QueryHelper<Page>` without specifying `ExplicitType()` will also return `NewsPage` ViewModels and if you use `GetAllNoCast()` they will be returned as actual `NewsPage` types but if you just use `GetAll` they will be returned as type `Page`.
 
 # Geo Queries
 Puck also supports Geo queries. the first thing you need to do is include a `GeoPosition` property in your ViewModel. `GeoPosition` can be found in the `puck.core.Models` namespace.
