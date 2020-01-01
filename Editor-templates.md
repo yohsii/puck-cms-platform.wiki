@@ -40,7 +40,7 @@ if no `ShortName` selector is provided, rows will be titled "item 1", "item 2" .
 
 the `GroupName` option specifies which tab this field will be displayed in, on the edit screen. you can also specify tabs for your ViewModel in the settings section of the backoffice but if any `GroupName` is specified in the ViewModel code, it will take precedence over any tabs you setup using the settings interface.
 
-for lists of string, you can specify which Editor Template is used by using the settings attribute `puck.core.Models.EditorSettings.Attributes.ListEditorSettingsAttribute`. by default the `string` template will be used but you could override it to the `TextArea` or `rte` (rich text editor) templates.
+you can override the Editor Template which is used by using the settings attribute `puck.core.Models.EditorSettings.Attributes.ListEditorSettingsAttribute`. for example usage, for lists of string by default the `string` template will be used but you could override it to the `TextArea` or `rte` (rich text editor) templates.
 
 ## Puck Image Picker
 this editor template works much like `Puck Picker` but is used to select instances of the `ImageVM` ViewModel, whereas `Puck Picker` is used to pick any type of content. unlike `Puck Picker`, it gives you an image preview while you're selecting. the model for this template is the same as `Puck Picker`. here's an example of a ViewModel using `Puck Image Picker`:
