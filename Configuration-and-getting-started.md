@@ -12,7 +12,10 @@ you will need to modify the `InitialUserEmail` and `InitialUserPassword` AppSett
 # creating the database
 you will need to add your provider specific database connection string in your `appsettings.json`. there are connection string placeholder properties in the `appsettings.json` for `SQLServer`, `PostgreSQL`, `MySQL` and `SQLite` - set the appropriate property. there is also a boolean flag you set to specify which database you are using, so if you're using SQL Server, set `UseSQLServer` to `true` and make sure that `UsePostgreSQL`,`UseMySQL` and `UseSQLite` properties are set to false. you can then run the application and it will run an entity framework migration on app start to create the database.
 
-if you want to migrate manually, you will need to run `update-database -Context <Context>` (where <Context> is either PuckContextSQLServer, PuckContextPostgreSQL, PuckContextMySQL or PuckContextSQLite) in the package manager console targeting the puck.core project to create the database. there is a seed task that will run on app startup using the `InitialUserEmail` and `InitialUserPassword` settings you configured to create the initial user and add all CMS roles to the user.
+if you want to migrate manually, you will need to run `update-database -Context <Context>` (where Context is either PuckContextSQLServer, PuckContextPostgreSQL, PuckContextMySQL or PuckContextSQLite) in the package manager console targeting the puck.core project to create the database. there is a seed task that will run on app startup using the `InitialUserEmail` and `InitialUserPassword` settings you configured to create the initial user and add all CMS roles to the user.
+
+# Logging in to the backoffice
+once you have the site running, you can go to the admin section. the admin path is `/puck/` and you will need to log in using the `InitialUserEmail` and `InitialUserPassword` you configured in the `appsettings.json`. you can then set your languages and start creating content.
 
 # additional configuration
 1. if you want to enable **content notifications** (ie edit, publish, delete, move) then you need to enter all the Smtp settings, here is an example:
@@ -43,9 +46,3 @@ azure is one such environment and you can set the `UseAzureLucenePath` app setti
 
 if you don't use Azure Directory and instead set `UseAzureLucenePath` to true, the lucene indexes will be rebuilt every time the app restarts which will cause a delay when starting up.
 to prevent the need to re-index every time the app starts, you can use Azure Directory by setting `UseAzureDirectory` to `true` and then setting `AzureDirectoryConnectionString` to a valid Azure Blob Storage connection string.
-
-# Logging in to the backoffice
-once you have the website setup in IIS, you can go to the admin section. the admin path is `/puck/` and you will need to log in using the `InitialUserEmail` and `InitialUserPassword` you configured in the web.config.
-
-# Set your languages
-the first thing you'll want to do is set your languages by visiting the settings section of the backoffice. you'll need to do this before creating any content.
