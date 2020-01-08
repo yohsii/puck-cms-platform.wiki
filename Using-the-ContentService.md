@@ -38,7 +38,8 @@ foreach(var vmodel in ViewModels){
     //edit view viewmodel here, changing properties etc
     
     //save the viewmodel and add the items that should be indexed to the list
-    toIndex.AddRange(await contentService.SaveContent(vmodel,shouldIndex:false));
+    var saveResult = await contentService.SaveContent(vmodel,shouldIndex:false);
+    toIndex.AddRange(saveResult.ItemsToIndex);
 }
 //now bulk index all the viewmodels
 contentService.Index(toIndex);
