@@ -25,4 +25,4 @@ public IActionResult Index()
     return Json(currentPage);
 }
 ```
-this is a simple example but in a real world scenario you'll like want to use the [QueryHelper](https://github.com/yohsii/puck-core/wiki/Querying-for-content) to get multiple pieces of content and compose them into a ViewModel to return to the client.
+this is a simple example but in a real world scenario you'll likey want to use the [QueryHelper](https://github.com/yohsii/puck-core/wiki/Querying-for-content) to get multiple pieces of content and compose them into a ViewModel to return to the client.
