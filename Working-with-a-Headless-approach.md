@@ -25,4 +25,4 @@ public IActionResult Index()
     return Json(currentPage);
 }
 ```
-this is a simple example but in a real world scenario you'll likey want to use the [QueryHelper](https://github.com/yohsii/puck-core/wiki/Querying-for-content) to get multiple pieces of content and compose them into a ViewModel to return to the client.
+this is a simple example but in a real world scenario you'll likey want to use the [QueryHelper](https://github.com/yohsii/puck-core/wiki/Querying-for-content) to get multiple pieces of content and compose them into a ViewModel to return to the client. you'll also likely be calling Puck from another app, something like a single page app which contains your views or a mobile app and in this scenario you can set up your Puck project to [allow cross origin requests](https://docs.microsoft.com/en-us/aspnet/core/security/cors?view=aspnetcore-3.1). then your single page app hosted on a different domain can make requests to Puck and get the JSON responses.
