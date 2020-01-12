@@ -1,0 +1,26 @@
+Puck is pretty flexible, you don't need to use razor views if you don't wan't to. You could instead return JSON of the current page or other queried content.
+
+By default, there is a catch-all endpoint mapped to the `HomeController` `Index` action. The code for this mapping is in `Startup.cs`:
+```cs
+endpoints.MapControllerRoute(
+   name: "default",
+   pattern: "{**path}"
+   ,defaults: new { controller = "Home", action = "Index"}
+);
+```
+`HomeController` inherits from `puck.core.Controllers.BaseController` and if you look at the `Index` action:
+```cs
+public IActionResult Index()
+{
+    return base.Puck();
+}
+```
+all it does is call the inherited Puck action which will get the current page and render a view.
+if you wanted to go headless, you could just return the current page as JSON:
+
+```cs
+public IActionResult Index()
+{
+    return base.Puck();
+}
+```
