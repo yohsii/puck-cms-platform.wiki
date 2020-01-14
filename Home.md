@@ -25,5 +25,6 @@ Welcome to the puck-core wiki!
 21. [Syncing content between different databases](https://github.com/yohsii/puck-core/wiki/Syncing-content-between-different-databases)
 22. [Working with a custom database schema and identity user](https://github.com/yohsii/puck-core/wiki/working-with-a-custom-database-schema-and-identity-user)
 23. [Working with a Headless approach](https://github.com/yohsii/puck-core/wiki/Working-with-a-Headless-approach)
+24. [Keeping references between pages to track dependencies of content](https://github.com/yohsii/puck-core/wiki/Keeping-references-between-pages-to-track-dependencies-of-content)
 
 [Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
