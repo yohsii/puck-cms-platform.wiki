@@ -10,7 +10,7 @@ public class Homepage:BaseModel
     {
         [Display(Name="Related Content")]
         [UIHint("PuckPicker")]
-        [PuckPickerEditorSettings(MaxPick =5)]
+        [PuckPickerEditorSettings(MaxPick =5,Types = new Type[] {typeof(Page),typeof(Section) })]
         public List<PuckPicker> RelatedContent { get; set; }
     }
 ```
@@ -18,7 +18,7 @@ the `PuckPicker` class has some extension methods for querying data in the `puck
 
 how it works is that PuckPicker has two properties, `Id` (which is a guid) and `Variant` (which is the language of the content) and this information is used to query content.
 
-`PuckPicker` has configurable settings which can be added by using the `PuckPickerEditorSettings` attribute as in the example above or by going to "Settings -> Editor Parameters" and adding an `Puck Picker Editor Settings` entry.
+`PuckPicker` has configurable settings which can be added by using the `PuckPickerEditorSettings` attribute as in the example above or by going to "Settings -> Editor Parameters" and adding an `Puck Picker Editor Settings` entry. in the example, you can see that the `Types` property is being set in the attribute, this allows you to specify allowed types if you want to lock down selection to specific types.
 
 ## List Editor
 the `ListEditor` is very useful for editing `List<T>` properties. here's an example of using list editor in a ViewModel:
