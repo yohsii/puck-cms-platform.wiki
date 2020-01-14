@@ -19,3 +19,10 @@ so while references for Content Pickers and Image Pickers are kept by default, f
 ```
 
 in this example, the `Transformer` is on the ViewModel but you could just as well decorate a property with the attribute. the `Properties` field is set to specify which properties should be processed.
+
+## handling lists
+to allow the processing of list items you will need to set the following option in `Startup.cs`:
+```cs
+PuckCache.TransformListElements = true;
+```
+it's disabled by default for performance reasons.
