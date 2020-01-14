@@ -2,7 +2,7 @@ By default, Puck tracks references in your content to other content by processin
 
 so while references for Content Pickers and Image Pickers are kept by default, for string fields like a Rich Text Editor you will need to opt in by decorating your properties/ViewModels with a `StringReferencesTransformer` attribute. here's an example:
 
-```
+```cs
 [StringReferencesTransformer(Properties = new string[] { nameof(Homepage.MainContent),nameof(Homepage.IntroParagraph) })]
     public class Homepage:Page
     {
