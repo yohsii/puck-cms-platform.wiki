@@ -20,9 +20,4 @@ so while references for Content Pickers and Image Pickers are kept by default, f
 
 in this example, the `Transformer` is on the ViewModel but you could just as well decorate a property with the attribute. the `Properties` field is set to specify which properties should be processed.
 
-## handling lists
-to allow the processing of list items you will need to set the following option in `Startup.cs`:
-```cs
-PuckCache.TransformListElements = true;
-```
-it's disabled by default for performance reasons.
+`StringReferencesTransformer` will store references to other pages and even images, whether they're local images or stored in azure and whether or not they're cropped or resized. for image support you will need to be uploading your images using the `ImageVM` ViewModel, which is already in your ViewModels folder by default and which i recommend keeping around not only for this functionality but also because the Image Picker editor template allows you to select images stored on `ImageVM` ViewModels.
