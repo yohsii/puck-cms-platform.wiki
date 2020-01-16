@@ -54,8 +54,8 @@ public IActionResult Index()
         if (viewResult != null)
         {
             if (viewResult.Model != null) {
-               var model = viewResult.Model as puck.core.Base.BaseModel;
-               if (model.GetType() == typeof(puckweb.ViewModels.Page)) {
+               var model = viewResult.Model as BaseModel;
+               if (model.GetType() == typeof(Page)) {
                    return Content("Hello World!");
                }
             }
