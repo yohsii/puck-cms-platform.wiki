@@ -25,3 +25,42 @@ if you've intercepted a page with your controller action you can grab the page's
 ```cs
 var currentNode = QueryHelper<Page>.Current();
 ```
+
+## Type conditional request hijacking
+
+By default, there is a catch-all endpoint mapped to the `HomeController` `Index` action. The code for this mapping is in `Startup.cs`:
+```cs
+endpoints.MapControllerRoute(
+   name: "default",
+   pattern: "{**path}"
+   ,defaults: new { controller = "Home", action = "Index"}
+);
+```
+`HomeController` inherits from `puck.core.Controllers.BaseController` and if you look at the `Index` action:
+```cs
+public IActionResult Index()
+{
+    return base.Puck();
+}
+```
+all it does is call the inherited Puck action which will get the current page and render a view.
+if you wan't to hijack the view based on the `Type` of the page being rendered, you can do the following:
+
+```cs
+public IActionResult Index()
+{
+        var result = base.Puck();
+        var viewResult = result as ViewResult;
+        if (viewResult != null)
+        {
+            if (viewResult.Model != null) {
+               var model = viewResult.Model as puck.core.Base.BaseModel;
+               if (model.GetType() == typeof(puckweb.ViewModels.Page)) {
+                   return Content("Hello World!");
+               }
+            }
+        }
+        return result;
+}
+```
+the above code will return "Hello World!" for pages of type `Page` but will otherwise return the usual view.
