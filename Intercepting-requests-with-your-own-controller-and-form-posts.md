@@ -44,7 +44,7 @@ public IActionResult Index()
 }
 ```
 all it does is call the inherited Puck action which will get the current page and render a view.
-if you wan't to hijack the view based on the `Type` of the page being rendered, you can do the following:
+if you wan't to hijack the request based on the `Type` of the page being rendered, you can do the following:
 
 ```cs
 public IActionResult Index()
