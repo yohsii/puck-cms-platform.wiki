@@ -67,7 +67,7 @@ now let's look at all the arguments sent to the Transform method: `BaseModel m,s
 if you look at the body of the Transform method, it's just saving the image to a directory and setting the `Path` to the saved file and setting other metadata.
 
 ## Important - always set the IFormFile to null after processing
-this is necessary and an error will likely be thrown if you don't set the file property to null once you're done processing. you can see the `PuckImageTransformer` doing this in the `finally{}` block.
+this is good practice, although there is a default transformer that sets all IFormFile properties to null anyway. you can see the `PuckImageTransformer` doing this in the `finally{}` block.
 
 ## Puck Azure Blob Image Transformer
 there is a second image transformer you can use with `PuckImage` and that's the `[PuckAzureBlobImageTransformer()]`. this transformer handles images by saving them to Azure blob storage and saving a path to the file. to use this transformer, you need to set the `AzureImageTransformer_AccountName` and `AzureImageTransformer_AccessKey` AppSettings in the appSettings.json with your Azure storage account credentials.
