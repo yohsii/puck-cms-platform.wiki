@@ -16,7 +16,7 @@ public class PuckImage
 {
    public string Path { get; set; }
    public string Description { get; set; }
-   public string Size {get;set;}
+   public long Size {get;set;}
    public string Extension { get; set; }
    public int? Width { get; set; }
    public int? Height { get; set; }
@@ -47,7 +47,7 @@ let's take a look at the source code for `PuckImageTransformer`:
                     p.File.CopyTo(stream);
                 }
                 p.Path = filepath.Replace("~/wwwroot","");
-                p.Size = p.File.Length.ToString();
+                p.Size = p.File.Length;
                 p.Extension=Path.GetExtension(p.File.FileName);
                 var img = Image.Load(absfilepath);
                 p.Width = img.Width;
