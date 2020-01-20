@@ -39,7 +39,6 @@ you can use the `Display` attribute on your properties and specify a `GroupName`
 public class Page:BaseModel
 {
 [Display(GroupName = "Images")]
-[UIHint("PuckImage")]
 public PuckImage Image { get; set; }
 }
 ```
