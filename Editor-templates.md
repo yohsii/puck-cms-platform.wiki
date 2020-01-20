@@ -76,6 +76,8 @@ standard text area, use the settings attribute `puck.core.Models.EditorSettings.
 ## Select List / Multi Select List
 with these editors, you can specify the values used in the drop downs/multi selects by using the `puck.core.Models.EditorSettings.Attributes.SelectListSettings`
 ```cs
+public class Homepage:BaseModel
+    {
         [Display(GroupName ="Content")]
         [UIHint(EditorTemplates.SelectList)]
         [SelectListSettings(Values =new string[] {"Si:Simon","John","Andy:Andrew"})]
@@ -85,7 +87,7 @@ with these editors, you can specify the values used in the drop downs/multi sele
         [UIHint(EditorTemplates.MultiSelectList)]
         [SelectListSettings(Values = new string[] { "Si:Simon","John","Andy:Andrew" })]
         public List<string> MultipleNames { get; set; }
-
+    }
 ```
 By default, the character `:` is used to separate Label and Value for the select list values, e.g. `Si:Simon` - `Si` being the Label and `Simon` being the Value. if you only specify a Label, like `John`, it will also be used as the Value.
 if you want to use a different separator, you can specify a separator in the `SelectListSettings` attribute. you can also specify the default label, which has a default value of `- Select -`.
