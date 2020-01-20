@@ -30,7 +30,7 @@ public class Page:BaseModel
         public List<string> Names { get; set; }
 
         [Display(ShortName = "[name$='Name']",GroupName ="Content")]
-        [UIHint("ListEditor")]
+        [UIHint(EditorTemplates.ListEditor)]
         public List<ComplexModel> Test { get; set; }
     }
 ```
@@ -60,18 +60,52 @@ also note the use of the `EditorTemplates` class which contains constants for th
 ## Rich text editor
 the `rte` editor template is used for rich text content. the model for this editor template is `string` and it uses the "tiny mce" plugin.
 
+```cs
+public class Homepage:BaseModel
+    {
+        [Display(Name = "Main Content")]
+        [UIHint(EditorTemplates.RichTextEditor)]
+        [TinyMCEEditorSettings(Width = "100%", Height = "800px")]
+        public string MainContent { get; set; }
+    }
+```
 use the settings attribute `puck.core.Models.EditorSettings.Attributes.TinyMCEEditorSettings`, to specify a width and/or a height, or defaults will be used.
 
 ## Google Longitude Latitude editor
 the `PuckGoogleLongLat` editor is used for picking Longitude and Latitude values from a google map. the model for this editor template is `puck.core.Models.GeoPosition` and this type is indexed in lucene as a spatial type for geo searches.
+```cs
+public class Homepage:BaseModel
+    {
+        [UIHint(EditorTemplates.GoogleLongLat)]
+        [Display(GroupName ="Map")]
+        public GeoPosition Location { get; set; }                
+    }
+```
 
 ## Tags editor
 the tags editor works on a model of `List<string>` and allows you to enter tags with auto complete/suggestions based on previously entered tags.
+
+```cs
+public class Homepage:BaseModel
+    {
+        [UIHint(EditorTemplates.Tags)]
+        public List<string> Tags { get; set; }
+    }
+```
 
 you can also use `PuckTagsEditorSettings` to specify the category of your tags. then you will only get suggestions from other tags in the same category. as with all editors, their settings can either be set as attributes on the ViewModel property, or in the Backoffice on the "Settings->Editor Parameters" page.
 
 ## TextArea editor
 standard text area, use the settings attribute `puck.core.Models.EditorSettings.Attributes.TextAreaEditorSettings`, to specify a width and/or a height, or defaults will be used.
+```cs
+public class Homepage:BaseModel
+    {
+        [TextAreaEditorSettings(Width ="100%",Height ="600px")]
+        [UIHint(EditorTemplates.TextArea)]
+        public string Text { get; set; }
+    }
+```
+
 
 ## Select List / Multi Select List
 with these editors, you can specify the values used in the drop downs/multi selects by using the `puck.core.Models.EditorSettings.Attributes.SelectListSettings`
