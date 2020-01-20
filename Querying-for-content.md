@@ -21,6 +21,17 @@ if you want to search for ViewModels that implement a certain interface, you can
     }
 ```
 notice that the type parameter for `QueryHelper` is `BaseModel` but that you specify the desired interface in the `Implements` method. you can then `Cast` the results to your interface.
+there is also a non generic overload for the `Implements` method which accepts `params Type[]` so you can do this:
+```cs
+var qh = new QueryHelper<BaseModel>()
+   .Implements(typeof(IMainContent),typeof(IGallery));
+```
+or this
+```cs
+var interfaces = new Type[]{typeof(IMainContent),typeof(IGallery)};
+var qh = new QueryHelper<BaseModel>()
+   .Implements(interfaces);
+```
 
 if you wanted to limit the search to the current root (if you have a multi-site setup) and also get only content of the current language (taking into account localisation settings for the current url) you would do the following:
 ```cs
