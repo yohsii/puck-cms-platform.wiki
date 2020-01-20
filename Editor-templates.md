@@ -57,14 +57,13 @@ public class Homepage:BaseModel
 
 also note the use of the `EditorTemplates` class which contains constants for the editor template names.
 
-
-## Google Longitude Latitude editor
-the `PuckGoogleLongLat` editor is used for picking Longitude and Latitude values from a google map. the model for this editor template is `puck.core.Models.GeoPosition` and this type is indexed in lucene as a spatial type for geo searches.
-
 ## Rich text editor
 the `rte` editor template is used for rich text content. the model for this editor template is `string` and it uses the "tiny mce" plugin.
 
 use the settings attribute `puck.core.Models.EditorSettings.Attributes.TinyMCEEditorSettings`, to specify a width and/or a height, or defaults will be used.
+
+## Google Longitude Latitude editor
+the `PuckGoogleLongLat` editor is used for picking Longitude and Latitude values from a google map. the model for this editor template is `puck.core.Models.GeoPosition` and this type is indexed in lucene as a spatial type for geo searches.
 
 ## Tags editor
 the tags editor works on a model of `List<string>` and allows you to enter tags with auto complete/suggestions based on previously entered tags.
@@ -73,3 +72,20 @@ you can also use `PuckTagsEditorSettings` to specify the category of your tags. 
 
 ## TextArea editor
 standard text area, use the settings attribute `puck.core.Models.EditorSettings.Attributes.TextAreaEditorSettings`, to specify a width and/or a height, or defaults will be used.
+
+## Select List / Multi Select List
+with these editors, you can specify the values used in the drop downs/multi selects by using the `puck.core.Models.EditorSettings.Attributes.SelectListSettings`
+```cs
+        [Display(GroupName ="Content")]
+        [UIHint(EditorTemplates.SelectList)]
+        [SelectListSettings(Values =new string[] {"Si:Simon","John","Andy:Andrew"})]
+        public string Names { get; set; }
+
+        [Display(GroupName = "Content")]
+        [UIHint(EditorTemplates.MultiSelectList)]
+        [SelectListSettings(Values = new string[] { "Si:Simon","John","Andy:Andrew" })]
+        public List<string> MultipleNames { get; set; }
+
+```
+By default, the character `:` is used to separate Label and Value for the select list values, e.g. `Si:Simon` - `Si` being the Label and `Simon` being the Value. if you only specify a Label, like `John`, it will also be used as the Value.
+if you want to use a different separator, you can specify a separator in the `SelectListSettings` attribute. you can also specify the default label, which has a default value of `- Select -`.
