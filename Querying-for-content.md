@@ -122,11 +122,11 @@ here's an example of getting Descendants of the current ViewModel:
 var descendants = Model.Descendants<Page>();
 ```
 
-if you're using `QueryHelper` rather than the extension methods, you also have access to `Ancestors`, `Siblings`, `Children` and `Descendants` methods.
+if you're using `QueryHelper` rather than the extension methods, you also have access to `AncestorsOf`, `SiblingsOf`, `ChildrenOf` and `DescendantsOf` methods.
 for example:
 ```cs
     var qh = new QueryHelper<Section>()
-        .Descendants(Model)
+        .DescendantsOf(Model)
         .ExplicitType()
         .GetAll();
 ```
