@@ -4,7 +4,14 @@ you can find the built in editor templates in the `puckweb/areas/admin/views/sha
 note: while in some of these examples you'll see the `UIHint` typed out manually, it's more convenient to use the `EditorTemplates` class which has string constants you can use rather than typing out the editor template name.
 
 ###### jump to
+- [Content Picker](#puck-picker)
+- [List Editor](#list-editor)
 - [Image Picker](#puck-image-picker)
+- [Rich Text Editor](#rich-text-editor)
+- [Map](#google-longitude-latitude-editor)
+- [Tags](#tags-editor)
+- [TextArea](#textArea-editor)
+- [Dropdowns](#select-list-/-multi-select-list)
 
 ## Puck Picker
 this template is used with a `List<puck.core.Models.PuckPicker>` model and is used to select content nodes. it's a content picker. you may add a `List<PuckPicker>` property to your `Homepage` ViewModel for example, to select `RelatedContent`:
