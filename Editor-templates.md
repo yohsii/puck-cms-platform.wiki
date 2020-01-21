@@ -125,3 +125,17 @@ public class Homepage:BaseModel
 ```
 By default, the character `:` is used to separate Label and Value for the select list values, e.g. `Si:Simon` - `Si` being the Label and `Simon` being the Value. if you only specify a Label, like `John`, it will also be used as the Value.
 if you want to use a different separator, you can specify a separator in the `SelectListSettings` attribute. you can also specify the default label, which has a default value of `- Select -`.
+
+`SelectList` supports numbers as well as strings:
+```cs
+public class Homepage:BaseModel
+{
+    [Display(GroupName ="Content")]
+    [UIHint(EditorTemplates.SelectList)]
+    [SelectListSettings(Values =new string[] {"Twenty:20","Thirty:30","Forty:40"})]
+    public int Age { get; set; }
+}
+```
+as you can see above, the property is of type `int`. the values set in the settings attribute need to be int though, or you won't be able to select them.
+
+`MultiSelectList` doesn't support anything other than string collections (Lists/Arrays/IEnumerables of string).
