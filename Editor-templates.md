@@ -1,34 +1,34 @@
 # built in editor templates
-you can find the built in editor templates in the `puckweb/areas/admin/views/shared/editortemplates` folder. there are templates for the common types such as boolean, string, datetime but also an object template. for most of your properties, you won't need to specify a `UIHint` and the editor template will be chosen based on the `Type` of your property, so string properties will automatically use the `String` template, datetime the `DateTime` template and so on. we'll go into the more advanced templates here.
+you can find the built in editor templates in the `PuckWeb/areas/admin/views/shared/editortemplates` folder. there are templates for the common types such as boolean, string, datetime but also an object template. for most of your properties, you won't need to specify a `UIHint` and the editor template will be chosen based on the `Type` of your property, so string properties will automatically use the `String` template, datetime the `DateTime` template and so on. we'll go into the more advanced templates here.
 
-note: while in some of these examples you'll see the `UIHint` typed out manually, it's more convenient to use the `EditorTemplates` class which has string constants you can use rather than typing out the editor template name.
+note: while in these examples you'll see the `UIHint` typed out manually, it's more convenient to use the `EditorTemplates` class which has string constants you can use rather than typing out the editor template name.
 
 ###### jump to
-- [Content Picker](#puck-picker)
+- [Content Picker](#content-picker)
 - [List Editor](#list-editor)
-- [Image Picker](#puck-image-picker)
+- [Image Picker](#image-picker)
 - [Rich Text Editor](#rich-text-editor)
-- [Map](#google-longitude-latitude-editor)
-- [Tags](#tags-editor)
-- [TextArea](#textArea-editor)
+- [Map](#map)
+- [Tags](#tags)
+- [TextArea](#textarea)
 - [Dropdowns](#select-list-and-multi-select-list)
 
-## Puck Picker
+## Content Picker
 this template is used with a `List<puck.core.Models.PuckPicker>` model and is used to select content nodes. it's a content picker. you may add a `List<PuckPicker>` property to your `Homepage` ViewModel for example, to select `RelatedContent`:
 ```cs
 public class Homepage:BaseModel
     {
         [Display(Name="Related Content")]
-        [UIHint("PuckPicker")]
-        [PuckPickerEditorSettings(MaxPick =5,Types = new Type[] {typeof(Page),typeof(Section) })]
-        public List<PuckPicker> RelatedContent { get; set; }
+        [UIHint("ContentPicker")]
+        [ContentPickerEditorSettings(MaxPick =5,Types = new Type[] {typeof(Page),typeof(Section) })]
+        public List<PuckReference> RelatedContent { get; set; }
     }
 ```
-the `PuckPicker` class has some extension methods for querying data in the `puck.core.Helpers` namespace which allow you to retrieve content. there's a `List<T> GetAll<T>` method and a `T Get<T>` method which allow you to retrieve the picked content.
+the `PuckReference` class has some extension methods for querying data in the `puck.core.Helpers` namespace which allow you to retrieve content. there's a `List<T> GetAll<T>` method and a `T Get<T>` method which allow you to retrieve the picked content.
 
-how it works is that PuckPicker has two properties, `Id` (which is a guid) and `Variant` (which is the language of the content) and this information is used to query content.
+how it works is that `PuckReference` has two properties, `Id` (which is a guid) and `Variant` (which is the language of the content) and this information is used to query content.
 
-`PuckPicker` has configurable settings which can be added by using the `PuckPickerEditorSettings` attribute as in the example above or by going to "Settings -> Editor Parameters" and adding an `Puck Picker Editor Settings` entry. in the example, you can see that the `Types` property is being set in the attribute, this allows you to specify allowed types if you want to lock down selection to specific types.
+the `Content Picker` has configurable settings which can be added by using the `ContentPickerEditorSettings` attribute as in the example above or by going to "Settings -> Editor Parameters" and adding an `Content Picker Editor Settings` entry.
 
 ## List Editor
 the `ListEditor` is very useful for editing `List<T>` properties. here's an example of using list editor in a ViewModel:
@@ -52,47 +52,49 @@ the `GroupName` option specifies which tab this field will be displayed in, on t
 
 you can override the Editor Template which is used by using the settings attribute `puck.core.Models.EditorSettings.Attributes.ListEditorSettingsAttribute`. for example, for lists of string by default the `String` template will be used (which uses an input field with type text) but you could override it to the `TextArea` or `rte` (rich text editor) templates.
 
-## Puck Image Picker
-this editor template works much like `Puck Picker` but is used to select instances of the `ImageVM` ViewModel, whereas `Puck Picker` is used to pick any type of content. unlike `Puck Picker`, it gives you an image preview while you're selecting. the model for this template is the same as `Puck Picker`. here's an example of a ViewModel using `Puck Image Picker`:
+## Image Picker
+this editor template works much like `Content Picker` but is used to select instances of the `ImageVM` ViewModel, whereas `Puck Picker` is used to pick any type of content. unlike the `Content Picker`, it gives you an image preview while you're selecting. the model for this template is the same as the `Content Picker`. here's an example of a ViewModel using the `Image Picker`:
 ```cs
 public class Homepage:BaseModel
     {
         [Display(Name="Image Gallery")]
-        [UIHint(EditorTemplates.PuckImagePicker)]
-        [PuckImagePickerEditorSettings(MaxPick = 2)]
-        public List<PuckPicker> ImageGallery { get; set; }
+        [UIHint(EditorTemplates.ImagePicker)]
+        [ImagePickerEditorSettings(MaxPick = 2)]
+        public List<PuckReference> ImageGallery { get; set; }
     }
 ```
-`PuckImagePicker` has configurable settings which can be added by attribute (as in the example above) or by going to "Settings -> Editor Parameters" and adding an `Puck Image Picker Editor Settings` entry.
+the `Image Picker` has configurable settings which can be added by attribute (as in the example above) or by going to "Settings -> Editor Parameters" and adding an `Image Picker Editor Settings` entry.
 
-also note the use of the `EditorTemplates` class which contains constants for the editor template names.
+also note the use of the `EditorTemplates` class which contains constants for the editor template names, making it easier to specify the `UIHint`.
 
-## Rich text editor
-the `rte` editor template is used for rich text content. the model for this editor template is `string` and it uses the "tiny mce" plugin.
 
+## Map
+the `GeoPosition` editor is used for picking Longitude and Latitude values from a google map. the model for this editor template is `puck.core.Models.GeoPosition` and this type is indexed in lucene as a spatial type for geo searches. since the model type and editor template name are the same (both `GeoPosition`), you don't need to actually specify the `UIHint` like is being done below. you can specify your Google Maps API Key using the `GMapsKey` appSetting.
 ```cs
 public class Homepage:BaseModel
     {
-        [Display(Name = "Main Content")]
-        [UIHint(EditorTemplates.RichTextEditor)]
-        [TinyMCEEditorSettings(Width = "100%", Height = "800px")]
-        public string MainContent { get; set; }
-    }
-```
-use the settings attribute `puck.core.Models.EditorSettings.Attributes.TinyMCEEditorSettings`, to specify a width and/or a height, or defaults will be used.
-
-## Google Longitude Latitude editor
-the `PuckGoogleLongLat` editor is used for picking Longitude and Latitude values from a google map. the model for this editor template is `puck.core.Models.GeoPosition` and this type is indexed in lucene as a spatial type for geo searches.
-```cs
-public class Homepage:BaseModel
-    {
-        [UIHint(EditorTemplates.GoogleLongLat)]
+        [UIHint(EditorTemplates.Map)]
         [Display(GroupName ="Map")]
         public GeoPosition Location { get; set; }                
     }
 ```
 
-## Tags editor
+
+## Rich text editor
+the `RichText` editor template is used for rich text content. the model for this editor template is `string` and it uses the "tiny mce" plugin.
+
+```cs
+public class Homepage:BaseModel
+    {
+        [Display(Name = "Main Content")]
+        [UIHint(EditorTemplates.RichText)]
+        [RichTextEditorSettings(Width = "100%", Height = "800px")]
+        public string MainContent { get; set; }
+    }
+```
+use the settings attribute `puck.core.Models.EditorSettings.Attributes.RichTextEditorSettings`, to specify a width and/or a height, or defaults will be used.
+
+## Tags
 the tags editor works on a model of `List<string>` and allows you to enter tags with auto complete/suggestions based on previously entered tags.
 
 ```cs
@@ -103,9 +105,9 @@ public class Homepage:BaseModel
     }
 ```
 
-you can also use `PuckTagsEditorSettings` to specify the category of your tags. then you will only get suggestions from other tags in the same category. as with all editors, their settings can either be set as attributes on the ViewModel property, or in the Backoffice on the "Settings->Editor Parameters" page.
+you can also use `TagsEditorSettings` to specify the category of your tags. then you will only get suggestions from other tags in the same category. as with some of the other editor templates, their settings can either be set as attributes on the ViewModel property, or in the Backoffice on the "Settings->Editor Parameters" page.
 
-## TextArea editor
+## TextArea
 standard text area, use the settings attribute `puck.core.Models.EditorSettings.Attributes.TextAreaEditorSettings`, to specify a width and/or a height, or defaults will be used.
 ```cs
 public class Homepage:BaseModel
