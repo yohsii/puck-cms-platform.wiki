@@ -91,7 +91,6 @@ Puck also supports Geo queries. the first thing you need to do is include a `Geo
 ```cs
 public class Page:BaseModel
     {
-        [UIHint("PuckGoogleLongLat")]
         public GeoPosition Location { get; set; }                
     }
 ```
