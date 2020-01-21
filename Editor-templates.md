@@ -11,7 +11,7 @@ note: while in some of these examples you'll see the `UIHint` typed out manually
 - [Map](#google-longitude-latitude-editor)
 - [Tags](#tags-editor)
 - [TextArea](#textArea-editor)
-- [Dropdowns](#select-list-/-multi-select-list)
+- [Dropdowns](#select-list-and-multi-select-list)
 
 ## Puck Picker
 this template is used with a `List<puck.core.Models.PuckPicker>` model and is used to select content nodes. it's a content picker. you may add a `List<PuckPicker>` property to your `Homepage` ViewModel for example, to select `RelatedContent`:
@@ -117,7 +117,7 @@ public class Homepage:BaseModel
 ```
 
 
-## Select List / Multi Select List
+## Select List and Multi Select List
 with these editors, you can specify the values used in the drop downs/multi selects by using the `puck.core.Models.EditorSettings.Attributes.SelectListSettings`
 ```cs
 public class Homepage:BaseModel
