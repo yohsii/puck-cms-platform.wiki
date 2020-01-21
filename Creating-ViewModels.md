@@ -16,11 +16,11 @@ public class Page:BaseModel
         public PuckImage Image { get; set; }
         
         [Display(Name = "Main Content")]
-        [UIHint(EditorTemplates.RichTextEditor)]
+        [UIHint(EditorTemplates.RichText)]
         public string MainContent { get; set; }
     }
 ```
-in the example above, the `Page` ViewModel inherits from BaseModel  and has a couple of Properties. the `MetaKeywords` property has an IndexSettings attribute that specifies which analyzer should be used to index and search this property.
+in the example above, the `Page` ViewModel inherits from `BaseModel` and has a couple of Properties. the `MetaKeywords` property has an IndexSettings attribute that specifies which analyzer should be used to index and search this property.
 `IndexSettings` attribute also includes options to store a field, ignore a field, keep value casing and more. while it is recommended you use this attribute, it is not required and if you don't specify IndexSettings, defaults will be used. by default, the `StandardAnalyzer` is used to index and search a property which doesn't have an analyzer specified.
 
 also of note is the use of the `UIHint` attribute. this specifies which Editor Template will be used in the backoffice when editing content. The `EditorTemplates` class has string constants for the names of various editor templates and is a useful convenience that means you don't have the type out the editor template name manually.
