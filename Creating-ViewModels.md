@@ -31,7 +31,7 @@ There are some [editor templates](https://github.com/yohsii/puck-core/wiki/Edito
 it's probably a good idea to use inheritance with your ViewModels to best model your data. For example, you could have a `Page` which inherits from `BaseModel` and contains basic metadata all web pages have such as Title, Keywords and Description and then you could have a more specialized `NewsPage` or `BlogPage` ViewModel with more specific properties such as Tags and MainContent.
 
 # The ViewModels that come with Puck
-there are by default a number of ViewModels in the `puckweb/ViewModels` folder, these can all be removed but i'd recommend leaving `ImageVM` as there's a very useful [Image Picker editor template](https://github.com/yohsii/puck-core/wiki/Editor-templates#puck-image-picker) that works with this type.
+there are by default a number of ViewModels in the `puckweb/ViewModels` folder, these can all be removed but i'd recommend leaving `ImageVM` as there's a very useful [Image Picker editor template](https://github.com/yohsii/puck-core/wiki/Editor-templates#image-picker) that works with this type.
 
 # Organizing properties into tabs
 you can use the `Display` attribute on your properties and specify a `GroupName` so that when you're on the edit screen, the property will be shown in that tab.
