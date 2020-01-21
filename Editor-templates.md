@@ -14,7 +14,7 @@ note: while in these examples you'll see the `UIHint` typed out manually, it's m
 - [Dropdowns](#select-list-and-multi-select-list)
 
 ## Content Picker
-this template is used with a `List<puck.core.Models.PuckPicker>` model and is used to select content nodes. it's a content picker. you may add a `List<PuckPicker>` property to your `Homepage` ViewModel for example, to select `RelatedContent`:
+this template is used with a `List<puck.core.Models.PuckReference>` model and is used to select content nodes. you may add a `List<PuckReference>` property to your `Homepage` ViewModel for example, to select `RelatedContent`:
 ```cs
 public class Homepage:BaseModel
     {
