@@ -177,7 +177,7 @@ var qh = new QueryHelper<Page>()
    .Field(x=>x.Title,"london".Proximity(proximity:2))
    .Field(x=>x.Title,"london".Escape());
 ```
-if you're unfamiliar with these `Lucene` modifiers, try this [reference](https://lucene.apache.org/core/4_8_0/queryparser/org/apache/lucene/queryparser/classic/package-summary.html#package_description).
+in the examples above, string literals are used but the same applies for string variables. if you're unfamiliar with these `Lucene` modifiers, try this [reference](https://lucene.apache.org/core/4_8_0/queryparser/org/apache/lucene/queryparser/classic/package-summary.html#package_description).
 
 ## Highlighting text
 you can use the string extension method `Highlight` in the `puck.core.Extensions` namespace (in the `ExtensionsMisc` class) to highlight search terms within a body of text. it will wrap the terms within a `<span>` tag with the css class "search_highlight", which you can then style using css.
