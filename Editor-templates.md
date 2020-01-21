@@ -136,6 +136,6 @@ public class Homepage:BaseModel
     public int Age { get; set; }
 }
 ```
-as you can see above, the property is of type `int`. the values set in the settings attribute need to be int though, or you won't be able to select them.
+as you can see above, the property is of type `int`. the values set in the settings attribute need to be castable to int though, or you won't be able to select them.
 
 `MultiSelectList` doesn't support anything other than string collections (Lists/Arrays/IEnumerables of string).
