@@ -100,18 +100,18 @@ to search this field, you would do the following:
 ```cs
     var geoQuery = new QueryHelper<Page>();
     geoQuery
-       .WithinMiles(x => x.Location.LatLong, 51.5073509, -0.1277582, 10)
-       .SortByDistanceFromPoint(x=> x.Location.LatLong,51.5073509,-0.127782);
+       .WithinMiles(x => x.Location.LongLat, -0.1277582, 51.5073509, 10)
+       .SortByDistanceFromPoint(x=> x.Location.LongLat,-0.127782, 51.5073509);
     var georesults = geoQuery.GetAll();
 ```
-the query above searches for `Page` ViewModels which are within 10 miles of Latitude 51.5073509, and Longitude -0.1277582. there is also a `WithinKilometers` method if you prefer. it also specifies a sort to make sure results are returned in order of closest distance from a particular longitude and latitude and there is an optional parameter to reverse the sort.
+the query above searches for `Page` ViewModels which are within 10 miles of Longitude -0.1277582 and Latitude 51.5073509. there is also a `WithinKilometers` method if you prefer. it also specifies a sort to make sure results are returned in order of closest distance from a particular longitude and latitude and there is an optional parameter to reverse the sort.
 
 if you don't want to use the GeoPosition class, you can specify your own Property as being a spatial field:
 ```cs
     [IndexSettings(Spatial=true)]
-    public string LatLong { get; set; }
+    public string LongLat { get; set; }
 ```
-use the `IndexSettings` attribute to mark the property as a spatial field and the value for a spatial field must be a string in the format of "Latitude,Longitude". eg "51.50,-0.12" - notice the comma separating the Latitude from the Longitude and also notice it's Y,X or Latitude first.
+use the `IndexSettings` attribute to mark the property as a spatial field and the value for a spatial field must be a string in the format of "Longitude,Latitude". eg "-0.12,51.50" - notice the comma separating the Longitude from the Latitude (x,y).
 
 ## BaseModel extension methods
 your ViewModels will all have access to extensions methods to help you get **Parent**, **Ancestors**, **Children**, **Descendants**, **Siblings** and **Variants**.
