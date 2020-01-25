@@ -21,3 +21,6 @@ endpoints.MapControllerRoute(
 );
 ```
 the route will match anything in your news section and route it to your new controller where authorization takes place and if successful, `base.Puck()` will be executed to retrieve the current page. if unsuccessful, they'll obviously be redirected to the login page.
+
+## working with a custom Identity User
+check out [this page](https://github.com/yohsii/puck-core/wiki/working-with-a-custom-database-schema-and-identity-user) on setting up your own Identity User.
