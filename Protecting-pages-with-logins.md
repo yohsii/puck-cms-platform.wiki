@@ -29,5 +29,13 @@ check out [this page](https://github.com/yohsii/puck-core/wiki/working-with-a-cu
 you can customise the default `LoginPath`,`LogoutPath` and `AccessDeniedPath` by modifying your `Startup.cs` file.
 modify the call to `services.AddPuckServices`:
 ```cs
-services.AddPuckServices<User, Role, DbContextSQLServer>(Env, Configuration, ServiceLifetime.Scoped,configureCookieAuthenticationOptions:x=> { x.LoginPath = "/accounts/login"; });
+if (Configuration.GetValue<bool?>("UseSQLServer") ?? false)
+                services.AddPuckServices<User, Role, DbContextSQLServer>(Env, Configuration, ServiceLifetime.Scoped,configureCookieAuthenticationOptions:x=> { x.LoginPath = "/accounts/login";});
+            else if (Configuration.GetValue<bool?>("UsePostgreSQL") ?? false)
+                services.AddPuckServices<User, Role, DbContextPostgreSQL>(Env, Configuration, ServiceLifetime.Scoped, configureCookieAuthenticationOptions: x => { x.LoginPath = "/accounts/login"; });
+            else if (Configuration.GetValue<bool?>("UseMySQL") ?? false)
+                services.AddPuckServices<User, Role, DbContextMySQL>(Env, Configuration, ServiceLifetime.Scoped, configureCookieAuthenticationOptions: x => { x.LoginPath = "/accounts/login"; });
+            else if (Configuration.GetValue<bool?>("UseSQLite") ?? false)
+                services.AddPuckServices<User, Role, DbContextSQLite>(Env, Configuration, ServiceLifetime.Scoped, configureCookieAuthenticationOptions: x => { x.LoginPath = "/accounts/login"; });
+
 ```
