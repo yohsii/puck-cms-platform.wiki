@@ -24,3 +24,10 @@ the route will match anything in your news section and route it to your new cont
 
 ## working with a custom Identity User
 check out [this page](https://github.com/yohsii/puck-core/wiki/working-with-a-custom-database-schema-and-identity-user) on setting up your own Identity User.
+
+## changing the login page paths
+you can customise the default `LoginPath`,`LogoutPath` and `AccessDeniedPath` by modifying your `Startup.cs` file.
+tweak the call to `services.AddPuckServices`:
+```cs
+services.AddPuckServices<User, Role, DbContextSQLServer>(Env, Configuration, ServiceLifetime.Scoped,configureCookieAuthenticationOptions:x=> { x.LoginPath = "/accounts/login"; });
+```
