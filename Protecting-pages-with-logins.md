@@ -39,3 +39,4 @@ if (Configuration.GetValue<bool?>("UseSQLServer") ?? false)
                 services.AddPuckServices<User, Role, DbContextSQLite>(Env, Configuration, ServiceLifetime.Scoped, configureCookieAuthenticationOptions: x => { x.LoginPath = "/accounts/login"; });
 
 ```
+in the above example we're specifying the `LoginPath` for all database types but you only need to specify it for the database you're using.
