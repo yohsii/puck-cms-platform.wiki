@@ -11,7 +11,7 @@ for this approach, you can simply have translations of all of your content under
 in your views, you can then [query](https://github.com/yohsii/puck-core/wiki/Querying-for-content) for available translations (called variants) and display a drop down or link to show that translation.
 
 ## mixing both approaches
-if you wanted to have 1:1 translations but have the current language used by Puck to be mapped by the domain/subdomain or some other custom method, you can pass the language you would like to use to Puck.
+if you wanted to have 1:1 translations but have the current language used by Puck to be mapped by the domain/subdomain or some other custom method, you can pass the language you would like to use to Puck as an override to the default culture setting for that page.
 
 by default, the `HomeController` inherits from Pucks `BaseController` and calls `base.Puck()` in the `Index` action to serve the current page. 
 
@@ -30,6 +30,6 @@ public IActionResult Index(string variantFromQuerystring=null)
      return base.Puck(variant:variantFromQuerystring);
 }
 ```
-here the variant will be taken from the querystring if it exists.
+here the variant will be taken from the querystring if it exists, if null the current culture setting for that node will be used by default.
 
 in your views when using `QueryHelper` to [query](https://github.com/yohsii/puck-core/wiki/Querying-for-content) for content, you would then use the `CurrentLanguage()` method of `QueryHelper` to make sure that the content returned is of the current language.
