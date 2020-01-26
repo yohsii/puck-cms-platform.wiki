@@ -32,4 +32,35 @@ public IActionResult Index(string variantFromQuerystring=null)
 ```
 here the variant will be taken from the querystring if it exists, if null the current culture setting for that node will be used by default.
 
+you could also add the culture to the end of the path, for example `/news/tech/en-gb` then do the following:
+```cs
+public IActionResult Index()
+{
+      var pathAndCultureSegment = Request.Path.ToString();
+      var path = pathAndCultureSegment.Substring(0, pathAndCultureSegment.LastIndexOf("/"));
+      var variant = pathAndCultureSegment.Substring(pathAndCultureSegment.LastIndexOf("/"));
+      return base.Puck(path:path,variant:variant);
+}
+```
+in the above example, the last segment of the url is used to get the `Culture` or `Variant`. it's then stripped from the path to get the actual path of the content and both the path and culture are passed to the `base.Puck` method.
+
+## falling back to defaults when overriding culture
+with any of the previous approaches shown where you're overriding the `Culture` and passing it to `base.Puck`, you can make sure you fallback to the default content if the translation for the overridden culture doesn't exist by doing the following:
+```cs
+public IActionResult Index()
+{
+      var pathAndCultureSegment = Request.Path.ToString();
+      var path = pathAndCultureSegment.Substring(0, pathAndCultureSegment.LastIndexOf("/"));
+      var variant = pathAndCultureSegment.Substring(pathAndCultureSegment.LastIndexOf("/"));
+            
+      var result = base.Puck(path:path,variant:variant) as ViewResult;
+
+      if (result.Model == null)
+          return base.Puck();
+      else
+          return result;
+}
+```
+in the example above, you first attempt to override the `Culture` and check the result's `Model` is null. if it is, it means Puck couldn't find the content with the override you specified and then you can return the default translation for the current page based on its `Localisation` settings in the backoffice.
+
 in your views when using `QueryHelper` to [query](https://github.com/yohsii/puck-core/wiki/Querying-for-content) for content, you would then use the `CurrentLanguage()` method of `QueryHelper` to make sure that the content returned is of the current language.
