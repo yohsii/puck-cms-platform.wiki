@@ -38,7 +38,7 @@ var qh = new QueryHelper<BaseModel>()
     .Implements<IMainContent>()
     .Must().Field<IMainContent>(x=>x.MainContent,"london");
 ```
-in the example above, you use the generic version of the `Field` method and specify your interface as its generic `Type` argument, then you'll be able to use expressions with properties from that interface.
+in the example above, you use the generic version of the `Field` method and specify your interface as its generic `Type` argument, you'll then be able to use expressions with properties from that interface.
 
 if you wanted to limit the search to the current root (if you have a multi-site setup) and also get only content of the current language (taking into account localisation settings for the current url) you would do the following:
 ```cs
