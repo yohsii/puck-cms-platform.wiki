@@ -19,7 +19,7 @@ Welcome to the puck-core wiki!
 15. [Accessing content revisions from the database](https://github.com/yohsii/puck-core/wiki/Accessing-content-revisions-from-the-database)
 16. [Load Balancing](https://github.com/yohsii/puck-core/wiki/Load-Balancing)
 17. [Multilinguage support](https://github.com/yohsii/puck-core/wiki/Multilingual-support)
-18. [Extending the back office, adding icons and integrating front end frameworks](https://github.com/yohsii/puck-core/wiki/Extending-the-back-office-with-custom-sections)
+18. [Extending the back office and adding icons](https://github.com/yohsii/puck-core/wiki/Extending-the-back-office-with-custom-sections)
 19. [Renaming ViewModel classes](https://github.com/yohsii/puck-core/wiki/Renaming-ViewModel-classes)
 20. [Using Luke to view and debug your Lucene index](https://github.com/yohsii/puck-core/wiki/Using-Luke-to-view-your-Lucene-index)
 21. [Syncing content between different databases](https://github.com/yohsii/puck-core/wiki/Syncing-content-between-different-databases)
