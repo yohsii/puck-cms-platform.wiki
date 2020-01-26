@@ -58,7 +58,7 @@ public IActionResult Index()
 {
       var pathAndCultureSegment = Request.Path.ToString();
       var path = pathAndCultureSegment.Substring(0, pathAndCultureSegment.LastIndexOf("/"));
-      var variant = pathAndCultureSegment.Substring(pathAndCultureSegment.LastIndexOf("/"));
+      var variant = pathAndCultureSegment.Substring(pathAndCultureSegment.LastIndexOf("/")).TrimEnd('/');
             
       var result = base.Puck(path:path,variant:variant) as ViewResult;
 
