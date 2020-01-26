@@ -32,8 +32,13 @@ var interfaces = new Type[]{typeof(IMainContent),typeof(IGallery)};
 var qh = new QueryHelper<BaseModel>()
    .Implements(interfaces);
 ```
-only ViewModels which implement all specified interfaces will be returned.
-
+only ViewModels which implement all specified interfaces will be returned. since you're using a `QueryHelper<BaseModel>` instance, you'll only be able to use `BaseModel` properties in your expressions, to get around this, you can do this:
+```cs
+var qh = new QueryHelper<BaseModel>()
+    .Implements<IMainContent>();
+    .Must().Field<IMainContent>(x=>x.MainContent,"london");
+```
+in the example above, you use the generic version of the `Field` method and specify your interface as its generic `Type` argument, then you'll be able to use expressions with properties from that interface.
 
 if you wanted to limit the search to the current root (if you have a multi-site setup) and also get only content of the current language (taking into account localisation settings for the current url) you would do the following:
 ```cs
