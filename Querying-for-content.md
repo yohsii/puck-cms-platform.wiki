@@ -68,18 +68,18 @@ public class Page:BaseModel
 ```
 given the model above has a `Names` property which is a `List<string>`, you can search for any names in the list by doing the following:
 ```cs
-    var qh = new QueryHelper<Page>();
-    qh.Must().Field(x=>x.Names,"Joe")
-    .GetAll()
+    var results = new QueryHelper<Page>()
+        .Must().Field(x=>x.Names,"Joe")
+        .GetAllNoCast()
 ```
 the above query will search for `Page` ViewModels with name "Joe" present in its `Names` list.
 
 you can also search in lists of complex types. Let's say the `Page` ViewModel now has a `List<Person>` property, "People", and that `Person` class has a property `Age`.
 to search for people with an age of 21 you would do the following: 
 ```cs
-    var qh = new QueryHelper<Page>();
-    qh.Must().Field(x=>x.People[0].Age,21)
-    .GetAll()
+    var results = new QueryHelper<Page>()
+        .Must().Field(x=>x.People[0].Age,21)
+        .GetAllNoCast()
 ```
 to clarify, the square brackets in `x.People[0].Age` is used just to access the `Age` property, it doesn't mean only search in index 0 of the list. it will search the whole list.
 
@@ -98,8 +98,7 @@ you can see in the ViewModel above, the location property is of type `GeoPositio
 
 to search this field, you would do the following:
 ```cs
-    var geoQuery = new QueryHelper<Page>();
-    geoQuery
+    var geoQuery = new QueryHelper<Page>()
        .WithinMiles(x => x.Location.LongLat, -0.1277582, 51.5073509, 10)
        .SortByDistanceFromPoint(x=> x.Location.LongLat,-0.127782, 51.5073509);
     var georesults = geoQuery.GetAll();
