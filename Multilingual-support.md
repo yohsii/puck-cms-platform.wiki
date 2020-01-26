@@ -3,13 +3,13 @@ Puck supports multi site and 1:1 approach to multilingual web sites.
 ## Multi site
 for this approach, you have multiple site roots in the back office mapped to different domains. for example, the root level content `HomeUK` might be your default so this can be mapped to `*`, an asterisk mapping sets it as a wildcard meaning it's the default for all domains. then you might have another root named `ContentJP` which you can map to the domain `jp.domain.com`. in the localisation settings for these roots, they will be set to have the variant name of `en-gb` and `ja-jp`, respectively and content queries in your views will respect these settings and retrieve the correct language content.
 
-you can also set different localisation settings further down the site tree so although `HomeUK` might be set to the language variant `en-gb`, `HomeUK/News` could be set to a different language if you prefer. by default, pages inherit the culture/variant of their parent so if not explicitly set, `HomeUk/News` will inherit the `Culture` en-gb from its parent `HomeUK`.
+you can also set different localisation settings further down the site tree so although `HomeUK` might be set to the language variant `en-gb`, `HomeUK/News` could be set to a different language if you prefer. ¬¬
 
 ## 1:1 approach
 for this approach, you can simply have translations of all of your content under one site root. if you click the settings icon for a content item in the site tree, you will have the option to translate to one of the available languages you've set in the settings->languages page of the Backoffice.
 
 in your views, you can then [query](https://github.com/yohsii/puck-core/wiki/Querying-for-content) for available translations (called variants) and show that translation based on a querystring parameter or cookie value. to get all the translations of any `ViewModel` all you need to do is call `Model.Variants()`. to get a specific variant, you can do the following:
-```
+```cs
 var variant = new QueryHelper<T>()
    .Id(Model.Id)
    .Variant("en-gb")
