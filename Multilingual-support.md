@@ -8,7 +8,14 @@ you can also set different localisation settings further down the site tree so a
 ## 1:1 approach
 for this approach, you can simply have translations of all of your content under one site root. if you click the settings icon for a content item in the site tree, you will have the option to translate to one of the available languages you've set in the settings->languages page of the Backoffice.
 
-in your views, you can then [query](https://github.com/yohsii/puck-core/wiki/Querying-for-content) for available translations (called variants) and show that translation based on a querystring parameter or cookie value. to get the translations of any `ViewModel` all you need to do is call `Model.Variants()`.
+in your views, you can then [query](https://github.com/yohsii/puck-core/wiki/Querying-for-content) for available translations (called variants) and show that translation based on a querystring parameter or cookie value. to get all the translations of any `ViewModel` all you need to do is call `Model.Variants()`. to get a specific variant, you can do the following:
+```
+var variant = new QueryHelper<T>()
+   .Id(Model.Id)
+   .Variant("en-gb")
+   .Get();
+```
+[click here](https://github.com/yohsii/puck-core/wiki/Querying-for-content) for more information about the `QueryHelper`.
 
 ## mixing both approaches - complex scenarios
 if you wanted to have 1:1 translations but have the current language used by Puck to be mapped by the domain/subdomain or some other custom method, you can pass the language you would like to use to Puck as an override to the default culture setting for that page.
