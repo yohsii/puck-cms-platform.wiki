@@ -45,5 +45,13 @@ if you need to display messages, you can call `msg(true,"content updated")` for 
 ## icons
 puck uses FontAwesome for icons so check [this](https://fontawesome.com/icons?d=gallery&m=free) page for the available icons you can use and their icon classes.
 
+you can also add icons to the content tree by `Type`. to do so, add the following javascript variable in your `includes.cshtml` file:
+```js
+<script>
+       var treeIconClasses = { "Homepage": "fas fa-file" };
+</script>
+```
+the content tree will then pick up these classes for any tree items of `Type` `Homepage`.
+
 ## note
 don't use global variables and global functions in the custom javascript that you put/reference in `includes.cshtml`. they may conflict with pucks global state.
