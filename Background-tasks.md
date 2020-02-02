@@ -29,3 +29,17 @@ don't have tasks fired too frequently or have them run too long, it will be to t
 
 the `Dispatcher` will not allow a task instance to run again before it has completed so even if the interval is small and the task is long, you won't have the tasks pile up.
 the timer interval of the `Dispatcher` is 2 seconds so that's the minimum interval you can have for your tasks.
+
+## Load balancing considerations and using ServiceProvider to get dependencies
+if you're running Puck in a [load balanced environment](https://github.com/yohsii/puck-core/wiki/Load-Balancing), you may for example only want to run your task on the single instance `EditServer` and not on all of the front end servers.
+here's how you would do that:
+```cs
+public override async Task Run(CancellationToken t)
+{
+     if (ServiceProvider.GetService<IConfiguration>().GetValue<bool>("IsEditServer")) {
+          //handle task here
+     }
+}
+```
+in the code above, the `Run` method uses the `BaseTask` property `ServiceProvider` (which your custom task will inherit), to get the `IConfiguration` dependency and checks if the current instance is the `EditServer`.
+dependency injection isn't supported in Puck's background tasks so you can use the `ServiceProvider` to get your dependencies.
