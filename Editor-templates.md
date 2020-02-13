@@ -53,7 +53,7 @@ the `GroupName` option specifies which tab this field will be displayed in, on t
 you can override the Editor Template which is used by using the settings attribute `puck.core.Models.EditorSettings.Attributes.ListEditorSettingsAttribute`. for example, for lists of string by default the `String` template will be used (which uses an input field with type text) but you could override it to the `TextArea` or `rte` (rich text editor) templates.
 
 ## Image Picker
-this editor template works much like `Content Picker` but is used to select instances of the `ImageVM` ViewModel, whereas `Puck Picker` is used to pick any type of content. unlike the `Content Picker`, it gives you an image preview while you're selecting. the model for this template is the same as the `Content Picker`. here's an example of a ViewModel using the `Image Picker`:
+this editor template works much like `Content Picker` but is used to select instances of the `ImageVM` ViewModel, whereas `Content Picker` is used to pick any type of content. unlike the `Content Picker`, it gives you an image preview while you're selecting. the model for this template is the same as the `Content Picker`. here's an example of a ViewModel using the `Image Picker`:
 ```cs
 public class Homepage:BaseModel
     {
