@@ -59,6 +59,6 @@ the above request body specifies two searches. each search consists of a `Type` 
 
 the equivalent of [QueryHelper's](https://github.com/yohsii/puck-core/wiki/Querying-for-content) `ExplicitType` is specifying the type, like so; "+Type:Page".
 
-the syntax for `Geo/Spatial` queries is `PuckGeoM:Location.LongLat,-0.1277582,51.5073509,10,asc` when the distance is specified in Miles and `PuckGeoK:Location.LongLat,-0.1277582,51.5073509,10,asc` when specified in kilometres. the parameters are passed in comma separated with no spaces, the parameters being the `Field Name`,`Longitude`,`Latitude`,`Distance` and finally the `Sort`. specify "asc","desc" or `null` for `Sort` values.
+the syntax for `Geo/Spatial` queries is `PuckGeoM:Location.LongLat,-0.1277582,51.5073509,10,asc` when the distance is specified in Miles and `PuckGeoK:Location.LongLat,-0.1277582,51.5073509,10,asc` when specified in kilometres. the parameters are passed in comma separated with no spaces, the parameters being the `Field Name`,`Longitude`,`Latitude`,`Distance` and finally the `Sort`. specify `asc`,`desc` or `null` for `Sort` values.
 
 the results for these two queries will be returned in the format `List<List<BaseModel>>` where the result contains a list of ViewModels for each query in the request.
