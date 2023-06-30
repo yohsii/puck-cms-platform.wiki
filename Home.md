@@ -29,6 +29,6 @@ Welcome to the puck-core wiki!
 25. [Logging](https://github.com/yohsii/puck-core/wiki/Logging)
 26. [Custom Workflows](https://github.com/yohsii/puck-core/wiki/Custom-Workflows)
 27. [Live Preview](https://github.com/yohsii/puck-core/wiki/Live-Preview,-Visual-Editor)
-
+28. [Using Puck with React](https://github.com/yohsii/microsoft-puck/wiki/Using-Puck-with-React)
 
 [Puck CMS - ASP.Net core Content Management System](https://puckcms.com)
