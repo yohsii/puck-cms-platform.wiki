@@ -50,12 +50,13 @@ From here, you need to work on getting Components in React that use the Viewmode
     return getComponent();
 }
 
-const mapStateToProps = (state, ownProps) => {
+    const mapStateToProps = (state, ownProps) => {
 
     return { currentPage: state.currentPage };
 }
 
-export default connect(mapStateToProps, { fetchPage })(PageFactory);
+    export default connect(mapStateToProps, { fetchPage })(PageFactory);
+
 `
 
 If you study the code above, it's the basic template for lazy loading (or static loading) components (for front end templates) based on Viewmodels returned from Puck. It's the ideal way to work with Puck and React so give it a try.
