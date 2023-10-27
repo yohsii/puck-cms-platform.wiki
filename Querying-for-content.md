@@ -5,11 +5,18 @@ the T parameter is the Type of ViewModel you're trying to retrieve. you'd think 
 ```cs
 var qh = new QueryHelper<Page>();
 ```
-would return all ViewModels of type `Page` but actually it returns all ViewModels who have `Page` in their inheritance chain. so basically all ViewModels which can be cast successfully to `Page` (ViewModels derived from `Page`). if you want to return only `Page` content specifically, you can do the following:
+would return all ViewModels of type `Page` but actually it returns all ViewModels who have `Page` in their inheritance chain. so basically all ViewModels which can be cast successfully to `Page` (ViewModels derived from `Page`). This is Polymorphic search. If you want to return only `Page` content specifically, you can do the following:
 ```cs
    var qh = new QueryHelper<Page>()
        .ExplicitType();
 ```
+
+you can search fields in a strongly typed way:
+```cs
+   qh.Must().Field(x => x.MainContent, "london")
+```
+you can also chain multiple fields with `Or()` and the search will use the Lucene analyzers specified (per field) in the ViewModel being searched for.
+
 if you want to search for ViewModels that implement a certain interface, you can do this:
 ```cs
     var qh = new QueryHelper<BaseModel>()
@@ -46,12 +53,6 @@ if you wanted to limit the search to the current root (if you have a multi-site 
      .CurrentLanguage();    
 ```
 notice how you can chain methods. the `Model` argument above is the Model property of your template.
-
-you can also search fields in a strongly typed way:
-```cs
-   qh.Must().Field(x => x.MainContent, "london")
-```
-you can also chain multiple fields with `Or()` and the search will use the Lucene analyzers specified (per field) in the ViewModel being searched for.
 
 there are also methods for range queries:
 ```cs
