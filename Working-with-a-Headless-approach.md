@@ -95,6 +95,23 @@ one of the handy features of the [QueryHelper](/wiki/querying) is that you can s
 ```
 above, you are specifying that you want ViewModels which implement the `IMainContent` and `IGalleryImages` interfaces. for Puck to be able to work with your interfaces, you need your interfaces to inherit from the base interface `puck.core.Abstract.I_BaseModel`.
 
+#### image similarity search
+```js
+[
+    {
+        "Type": "ImageVM",
+        "Query": "",
+        "Skip": 0,
+        "Take": 100,
+        "Implements":"",
+        "Sorts":"",
+        "Include":[],
+        "Similar":"84f9d72e-63a1-43cb-b7c0-7b53cdf13e59,en-gb"
+    }
+]
+```
+
+
 ## advanced patterns for headless sites
 as mentioned earlier, it's simple enough to get Puck to return the current page ViewModel as JSON. what will likely happen though, is that you will want to return related/additional data with your ViewModel. for example, you may want to return all `CarouselImages` with the `Homepage` ViewModel to display a carousel on your homepage. with the graphql style `Query Endpoint` detailed in the previous section, it would be simple enough to `Include` the `CarouselImages` property on the `Homepage` ViewModel to make sure all carousel image ViewModels linked to your `Homepage` are returned with it. 
 
