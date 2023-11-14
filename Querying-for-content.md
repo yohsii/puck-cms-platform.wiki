@@ -94,8 +94,7 @@ you can execute your query by using the `Get()` or `GetAll()` methods on the `Qu
 
 ## Image Similarity Search
 ```cs
-var qh = new QueryHelper<BaseModel>();
-var result = qh.SimilarImages(Guid.Parse("84f9d72e-63a1-43cb-b7c0-7b53cdf13e59"), "en-gb");
+var result = QueryHelper<BaseModel>.SimilarImages(Guid.Parse("84f9d72e-63a1-43cb-b7c0-7b53cdf13e59"), "en-gb");
 <img src="@(result.Cast<ImageVM>()?.FirstOrDefault()?.Image.Path)"/>
     
 ```
